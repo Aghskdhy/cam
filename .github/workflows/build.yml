@@ -111,8 +111,8 @@ jobs:
           mkdir -p "$MODULE_SRC/system/priv-app/MiuiCamera" || { echo "::error::mkdir failed"; exit 1; }
           cp "$SIGNED_APK" "$MODULE_SRC/system/priv-app/MiuiCamera/MiuiCamera.apk" || { echo "::error::cp failed rc=$?"; exit 1; }
           cd "$MODULE_SRC"
-          zip -r9 "../$MODULE_ZIP" . -x ".*" 2>&1 | tee /tmp/zip.log || { echo "::error::zip failed rc=$?"; tail -40 /tmp/zip.log | sed 's/^/::error::/'; exit 1; }
-          cd ..
+          zip -r9 "$GITHUB_WORKSPACE/$MODULE_ZIP" . -x ".*" 2>&1 | tee /tmp/zip.log || { echo "::error::zip failed rc=$?"; tail -40 /tmp/zip.log | sed 's/^/::error::/'; exit 1; }
+          cd "$GITHUB_WORKSPACE"
           sha256sum "$SIGNED_APK" "$MODULE_ZIP" || { echo "::error::sha256sum failed"; exit 1; }
 
       - name: Summary
