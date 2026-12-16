@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="cab">0.0dip</dimen>
+    <dimen name="e1f">9.0dip</dimen>
+    <dimen name="e1h">160.0dip</dimen>
+    <dimen name="e1i">30.0dip</dimen>
+    <dimen name="e1k">30.0dip</dimen>
+    <dimen name="e1l">70.0dip</dimen>
+    <dimen name="e1u">16.0dip</dimen>
+</resources>

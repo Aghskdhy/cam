@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root_view" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <miuix.nestedheader.widget.NestedHeaderLayout android:id="@id/nested_header_layout" android:layout_width="fill_parent" android:layout_height="fill_parent" app:a72="@id/search_input_view" app:aul="@id/size_list_view_pager" app:b2c="@id/template_type_tabs">
+        <androidx.viewpager2.widget.ViewPager2 android:id="@id/size_list_view_pager" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <include android:id="@id/search_input_view" android:layout_width="fill_parent" android:layout_height="wrap_content" layout="@layout/fgo" />
+        <com.android.camera.searchlist.ScrollableTabLayout android:id="@id/template_type_tabs" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" app:b4f="@dimen/eii" app:b4q="0.0dip" app:b4z="scrollable" app:b52="@dimen/eik" app:b53="@dimen/eik" />
+    </miuix.nestedheader.widget.NestedHeaderLayout>
+    <androidx.fragment.app.FragmentContainerView android:id="@id/search_result_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</FrameLayout>

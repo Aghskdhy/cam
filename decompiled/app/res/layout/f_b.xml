@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaomi.camera.ui.base.top.ui.menu.embed.toggle.SegmentToggleView android:id="@id/embed_toggle_view" android:layout_width="fill_parent" android:layout_height="@dimen/eg2" android:layout_marginTop="@dimen/eg4" android:layout_marginBottom="@dimen/eg4" android:layout_marginStart="@dimen/eg3" android:layout_marginEnd="@dimen/eg3" app:abc="parent" app:abw="parent" app:ac0="parent" app:b2l="2.0dip" app:b2m="关闭" app:b2n="3.0dip" app:b2o="开启" app:b2p="#ffe11b1b" app:b2q="#ff000000" app:b2r="#ffffffff" app:b2s="#4dffffff" />
+    <FrameLayout android:id="@id/embed_container" android:layout_width="fill_parent" android:layout_height="0.0dip" app:ab7="parent" app:abc="parent" app:abw="parent" app:abz="@id/embed_toggle_view" />
+</androidx.constraintlayout.widget.ConstraintLayout>

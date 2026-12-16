@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/ai_enter_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.android.camera.ui.SweepHaloBubbleView android:layout_gravity="end" android:id="@id/ai_feature_posture_guide" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="@dimen/bh5">
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom|center" android:orientation="horizontal" android:id="@id/ai_feature_posture_guide_default" android:background="@drawable/bg_ai_round_btn" android:layout_width="wrap_content" android:layout_height="@dimen/bgy" android:paddingEnd="@dimen/bgp">
+                <com.android.camera.ui.ColorImageView android:id="@id/iv_ai_feature_posture_guide" android:layout_width="@dimen/bgz" android:layout_height="@dimen/bgz" android:src="@drawable/ic_ai_posture_guide" android:scaleType="center" android:contentDescription="@null" />
+                <TextView android:textSize="@dimen/bga" android:textColor="@color/white" android:id="@id/tv_ai_feature_posture_guide" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/bg_" android:text="@string/gpp" />
+            </LinearLayout>
+        </com.android.camera.ui.SweepHaloBubbleView>
+        <com.android.camera.ui.SweepHaloBubbleView android:layout_gravity="end" android:id="@id/ai_feature_halo_composition" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="@dimen/bh5">
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom|center" android:orientation="horizontal" android:id="@id/ai_feature_smart_composition" android:background="@drawable/bg_ai_round_btn" android:layout_width="wrap_content" android:layout_height="@dimen/bgy" android:paddingEnd="@dimen/bgp">
+                <com.android.camera.ui.ColorImageView android:id="@id/iv_ai_feature_smart_composition" android:layout_width="@dimen/bgz" android:layout_height="@dimen/bgz" android:src="@drawable/ic_ai_smart_composition_on" android:scaleType="center" android:contentDescription="@null" />
+                <TextView android:textSize="@dimen/bga" android:textColor="@color/white" android:id="@id/tv_ai_feature_smart_composition" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/bg_" android:text="@string/gpu" />
+            </LinearLayout>
+        </com.android.camera.ui.SweepHaloBubbleView>
+        <com.android.camera.ui.SweepHaloBubbleView android:layout_gravity="end" android:id="@id/ai_feature_effect_recommend" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="@dimen/bh5">
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom|center" android:orientation="horizontal" android:id="@id/ai_feature_effect_recommend_default" android:background="@drawable/bg_ai_round_btn" android:layout_width="wrap_content" android:layout_height="@dimen/bgy" android:paddingEnd="@dimen/bgp">
+                <com.android.camera.ui.ColorImageView android:id="@id/iv_ai_feature_effect_recommend" android:layout_width="@dimen/bgz" android:layout_height="@dimen/bgz" android:src="@drawable/ic_ai_smart_recommend_on" android:scaleType="center" android:contentDescription="@null" />
+                <TextView android:textSize="@dimen/bga" android:textColor="@color/white" android:id="@id/tv_ai_feature_effect_recommend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/bg_" android:text="@string/gpj" />
+            </LinearLayout>
+        </com.android.camera.ui.SweepHaloBubbleView>
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="bottom|center" android:orientation="vertical" android:id="@id/ai_effect_recommend_panel" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/bgo">
+        <LinearLayout android:gravity="end|center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/ai_recommend_header" android:layout_width="@dimen/bgi" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/bgh">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ai_effect_change" android:background="@drawable/bg_ai_round_btn" android:layout_width="wrap_content" android:layout_height="@dimen/bg8" android:paddingStart="0.0dip" android:paddingEnd="@dimen/bg7">
+                <ImageView android:id="@id/iv_ai_effect_change" android:layout_width="@dimen/bg8" android:layout_height="@dimen/bg8" android:src="@drawable/ic_ai_effect_change" android:contentDescription="@null" />
+                <TextView android:textSize="@dimen/bga" android:textColor="@color/white" android:id="@id/ai_effect_change_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gpi" />
+            </LinearLayout>
+            <com.android.camera.ui.TopAlertSlideSwitchButton android:id="@id/ai_recommend_switch" android:layout_width="wrap_content" android:layout_height="@dimen/bg8" android:layout_marginStart="@dimen/bgj" android:layout_marginEnd="@dimen/bh9" app:q7="@dimen/edk" app:q8="@dimen/bi5" app:a9y="true" app:b7r="@dimen/bi4" app:b89="@dimen/bi6" app:b8g="450" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/ai_effect_realtime_list" android:layout_width="wrap_content" android:layout_height="@dimen/bgn" android:overScrollMode="never" />
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="bottom|center" android:orientation="vertical" android:id="@id/ai_pose_guide_panel" android:visibility="gone" android:layout_width="@dimen/bgi" android:layout_height="@dimen/bhr">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="end" android:orientation="horizontal" android:id="@id/ai_pose_guide_reset" android:background="@drawable/bg_ai_round_btn" android:layout_width="wrap_content" android:layout_height="@dimen/bg8" android:layout_marginBottom="@dimen/bgh" android:paddingStart="0.0dip" android:paddingEnd="@dimen/bg7" android:layout_marginEnd="@dimen/bh9">
+            <ImageView android:id="@id/iv_ai_pose_guide_reset" android:layout_width="@dimen/bg8" android:layout_height="@dimen/bg8" android:src="@drawable/ic_ai_effect_change" android:contentDescription="@null" />
+            <TextView android:textSize="@dimen/bga" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gpi" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:layout_gravity="bottom|center" android:orientation="horizontal" android:id="@id/ai_pose_guide_list" android:layout_width="wrap_content" android:layout_height="@dimen/bhm" android:overScrollMode="never" />
+    </LinearLayout>
+</FrameLayout>

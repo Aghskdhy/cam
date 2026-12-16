@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_enabled="true" app:b1t="true">
+        <set>
+            <objectAnimator android:interpolator="@interpolator/f07" android:duration="@integer/ezj" android:valueTo="@dimen/di0" android:valueType="floatType" android:propertyName="translationZ" android:startDelay="@integer/ezi" />
+        </set>
+    </item>
+    <item android:state_enabled="true">
+        <set>
+            <objectAnimator android:interpolator="@anim/b_" android:duration="@integer/ezj" android:valueTo="0.0dip" android:valueType="floatType" android:propertyName="translationZ" />
+        </set>
+    </item>
+</selector>

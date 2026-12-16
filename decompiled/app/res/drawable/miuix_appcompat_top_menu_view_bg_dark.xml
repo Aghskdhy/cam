@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable app:atx="@android:color/transparent" app:atz="true" class="miuix.appcompat.internal.graphics.drawable.RoundStateDrawable" xmlns:app="http://schemas.android.com/apk/res-auto" />

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/black" android:paddingTop="@dimen/cib" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.android.camera.ui.CompareImageView android:id="@id/lc_filter_compare_image" android:layout_width="fill_parent" android:layout_height="@dimen/cif" android:scaleType="centerCrop" app:ab8="@id/lc_filter_list_layout" app:ac0="parent" />
+    <TextView android:textSize="@dimen/cik" android:textColor="@color/white" android:gravity="center" android:id="@id/lc_filter_compare_original" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginTop="@dimen/cii" android:text="@string/gc3" app:abq="parent" app:ac0="@id/lc_filter_compare_image" app:ac8="0.5" />
+    <TextView android:textSize="@dimen/cik" android:textColor="@color/white" android:gravity="center" android:id="@id/lc_filter_compare_applied" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginTop="@dimen/cii" android:text="@string/gc2" app:abu="parent" app:ac0="@id/lc_filter_compare_image" app:ac8="0.5" />
+    <FrameLayout android:layout_gravity="bottom|center" android:id="@id/lc_filter_list_layout" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="@dimen/cih" android:layout_marginTop="@dimen/cii" app:abc="parent" app:abw="parent" app:abz="@id/lc_filter_compare_image">
+        <com.android.camera.ui.SideFadingSpringBackLayout android:layout_gravity="center" android:id="@id/lc_filter_list_container" android:layout_width="fill_parent" android:layout_height="wrap_content" app:auh="horizontal" app:aul="@id/lc_filter_list">
+            <com.android.camera2.compat.theme.custom.lc.looks.FilterSelectViewLC android:orientation="horizontal" android:id="@id/lc_filter_list" android:clickable="false" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </com.android.camera.ui.SideFadingSpringBackLayout>
+        <ImageView android:layout_gravity="center" android:id="@id/lc_filter_indicator" android:layout_width="@dimen/dyi" android:layout_height="@dimen/dyi" android:src="@drawable/effect_filter_item_selector_lc" />
+    </FrameLayout>
+    <com.android.camera.ui.SideFadingLayout android:id="@id/lc_filter_desc_layout" android:layout_width="fill_parent" android:layout_height="@dimen/cid" android:layout_marginTop="@dimen/cii" app:abz="@id/lc_filter_list_layout">
+        <androidx.core.widget.NestedScrollView android:id="@id/lc_filter_desc_container" android:paddingBottom="@dimen/cim" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="ifContentScrolls">
+            <TextView android:textSize="@dimen/ciu" android:textColor="@color/white_alpha_50" android:layout_gravity="center_horizontal" android:id="@id/lc_filter_desc" android:layout_width="@dimen/cie" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.2" android:lineHeight="@dimen/cit" />
+        </androidx.core.widget.NestedScrollView>
+    </com.android.camera.ui.SideFadingLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

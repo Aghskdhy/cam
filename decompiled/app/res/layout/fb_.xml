@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:paddingTop="@dimen/e0r" android:paddingBottom="@dimen/e0q" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:id="@id/guide_content_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@id/guide_image" android:layout_width="@dimen/e0v" android:layout_height="@dimen/e0v" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+        <androidx.core.widget.NestedScrollView android:id="@id/guide_content_scroll" android:layout_width="@dimen/e0t" android:layout_height="wrap_content" android:layout_marginTop="@dimen/e0u" android:overScrollMode="ifContentScrolls">
+            <TextView android:textSize="@dimen/e0s" android:textColor="@color/white_alpha_95" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/guide_content" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</FrameLayout>

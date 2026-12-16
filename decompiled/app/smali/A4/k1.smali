@@ -1,0 +1,239 @@
+.class public final synthetic LA4/k1;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/util/function/Consumer;
+
+
+# instance fields
+.field public final synthetic a:I
+
+
+# direct methods
+.method public synthetic constructor <init>(I)V
+    .locals 0
+
+    iput p1, p0, LA4/k1;->a:I
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final accept(Ljava/lang/Object;)V
+    .locals 3
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    iget p0, p0, LA4/k1;->a:I
+
+    packed-switch p0, :pswitch_data_0
+
+    check-cast p1, LT6/g1;
+
+    invoke-interface {p1, v2}, LT6/g1;->so(Z)V
+
+    return-void
+
+    :pswitch_0
+    check-cast p1, LT6/m0;
+
+    sget p0, Lcom/android/camera/ui/FocusView;->F0:I
+
+    invoke-interface {p1, v2, v0}, LT6/m0;->onFocusPositionChange(II)V
+
+    return-void
+
+    :pswitch_1
+    check-cast p1, LT6/y1;
+
+    invoke-static {}, Lcom/android/camera/data/data/o;->A()Z
+
+    move-result p0
+
+    invoke-interface {p1, p0, v1}, LT6/y1;->ic(ZZ)V
+
+    return-void
+
+    :pswitch_2
+    check-cast p1, LT6/D;
+
+    const/4 p0, 0x0
+
+    invoke-interface {p1, p0, v2, v2}, LT6/D;->X6(Lcom/xiaomi/microfilm/vlogpro/vp/VPItem;ZZ)V
+
+    return-void
+
+    :pswitch_3
+    check-cast p1, LT6/o1;
+
+    const/16 p0, 0xcf
+
+    filled-new-array {p0}, [I
+
+    move-result-object p0
+
+    invoke-interface {p1, p0}, LT6/o1;->c1([I)V
+
+    return-void
+
+    :pswitch_4
+    check-cast p1, LT6/P0;
+
+    invoke-interface {p1}, LT6/P0;->cb()V
+
+    return-void
+
+    :pswitch_5
+    check-cast p1, LT6/y1;
+
+    invoke-static {}, Lcom/android/camera/data/data/o;->A()Z
+
+    move-result p0
+
+    invoke-interface {p1, p0, v1}, LT6/y1;->ic(ZZ)V
+
+    return-void
+
+    :pswitch_6
+    check-cast p1, LT6/D;
+
+    invoke-interface {p1}, LT6/D;->V9()V
+
+    invoke-interface {p1}, LT6/D;->li()V
+
+    invoke-interface {p1, v2}, LT6/D;->xq(Z)V
+
+    return-void
+
+    :pswitch_7
+    check-cast p1, LQ6/m;
+
+    sget-object p0, Lcom/android/camera/fragment/videoprompter/f$b;->a:Lcom/android/camera/fragment/videoprompter/f$b;
+
+    invoke-interface {p1, p0}, LQ6/m;->Km(Lcom/android/camera/fragment/videoprompter/f$b;)V
+
+    return-void
+
+    :pswitch_8
+    check-cast p1, LT6/j0;
+
+    const/4 p0, 0x7
+
+    const/16 v1, 0xd7
+
+    invoke-interface {p1, p0, v1}, LT6/j0;->d(II)Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    invoke-interface {p1, p0, v1, v0}, LT6/j0;->g(III)V
+
+    :cond_0
+    return-void
+
+    :pswitch_9
+    check-cast p1, LT6/m1;
+
+    invoke-static {p1}, Lcom/xiaomi/mimoji/common/module/MimojiVideoModule;->Oh(LT6/m1;)V
+
+    return-void
+
+    :pswitch_a
+    check-cast p1, Lct/j;
+
+    invoke-interface {p1}, Lct/j;->c()V
+
+    return-void
+
+    :pswitch_b
+    check-cast p1, LT6/u0;
+
+    invoke-static {p1}, Lcom/android/camera/module/t;->Xa(LT6/u0;)V
+
+    return-void
+
+    :pswitch_c
+    check-cast p1, LT6/t1;
+
+    invoke-interface {p1}, LT6/t1;->on()V
+
+    return-void
+
+    :pswitch_d
+    check-cast p1, LT6/t1;
+
+    invoke-interface {p1}, LT6/t1;->on()V
+
+    return-void
+
+    :pswitch_e
+    check-cast p1, LT6/o1;
+
+    sget-object p0, LW4/f;->M:[I
+
+    new-array p0, v2, [I
+
+    invoke-interface {p1, p0, v1}, LT6/o1;->vq([IZ)V
+
+    return-void
+
+    :pswitch_f
+    check-cast p1, LT6/W0;
+
+    invoke-interface {p1}, LT6/W0;->L2()V
+
+    invoke-interface {p1}, LT6/W0;->Xm()V
+
+    return-void
+
+    :pswitch_10
+    check-cast p1, LT6/D;
+
+    invoke-interface {p1, v2}, LT6/D;->xq(Z)V
+
+    return-void
+
+    :pswitch_11
+    check-cast p1, LT6/D;
+
+    sget p0, LA4/v1;->z0:I
+
+    const/16 p0, 0xa6
+
+    invoke-interface {p1, p0}, LT6/D;->Gk(I)V
+
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_11
+        :pswitch_10
+        :pswitch_f
+        :pswitch_e
+        :pswitch_d
+        :pswitch_c
+        :pswitch_b
+        :pswitch_a
+        :pswitch_9
+        :pswitch_8
+        :pswitch_7
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method

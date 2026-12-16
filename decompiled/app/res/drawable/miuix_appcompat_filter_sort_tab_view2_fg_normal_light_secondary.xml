@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable app:i8="0.0" app:a7r="0.06" app:a7t="0.06" app:ajb="@color/miuix_navigator_filter_sort_tab_view2_tint_light" app:ajc="@dimen/d35" app:amb="0.0" app:arh="0.12" class="miuix.miuixbasewidget.widget.internal.FilterSortTabView2ForegroundDrawable" xmlns:app="http://schemas.android.com/apk/res-auto" />

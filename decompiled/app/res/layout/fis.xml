@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView android:gravity="start|bottom|center" android:id="@id/fis" android:paddingBottom="@dimen/dho" android:layout_width="fill_parent" android:layout_height="wrap_content" app:jq="uniform" app:a3i="@dimen/dhq" app:ad9="@dimen/dhe" style="?afm"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

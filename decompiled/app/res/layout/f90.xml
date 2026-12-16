@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:gravity="bottom" android:layout_gravity="bottom" android:focusable="false" android:layout_width="@dimen/dlm" android:layout_height="@dimen/dlm"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.android.camera.ui.NormalRoundView android:layout_gravity="center" android:id="@id/workspace_item_bg_container" android:focusable="false" android:clipChildren="false" android:layout_width="@dimen/e91" android:layout_height="@dimen/e91" app:asx="@dimen/eus">
+        <ImageView android:layout_gravity="center" android:id="@id/style_item_image" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="centerInside" android:contentDescription="@null" />
+    </com.android.camera.ui.NormalRoundView>
+    <ImageView android:layout_gravity="bottom" android:id="@id/style_item_selected_indicator" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/effect_filter_item_selector_cv" android:contentDescription="@null" android:rotation="0.0" />
+</FrameLayout>

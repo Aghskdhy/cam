@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="c6s">12.0dip</dimen>
+    <dimen name="dvw">56.0dip</dimen>
+    <dimen name="e8d">0.70000005dip</dimen>
+    <dimen name="ean">44.0dip</dimen>
+    <dimen name="ed2">4.0dip</dimen>
+    <dimen name="ed5">16.0dip</dimen>
+    <dimen name="ed7">94.0dip</dimen>
+    <dimen name="ed8">12.0dip</dimen>
+    <dimen name="ed9">70.0dip</dimen>
+    <dimen name="ed_">10.0dip</dimen>
+    <dimen name="edc">14.0sp</dimen>
+    <dimen name="eex">20.0dip</dimen>
+    <dimen name="efo">36.0dip</dimen>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="boo">44.0dip</dimen>
+    <dimen name="bop">0.0dip</dimen>
+    <dimen name="bze">360.0dip</dimen>
+    <dimen name="c1z">307.82812dip</dimen>
+    <dimen name="c26">171.0dip</dimen>
+    <dimen name="dm0">4.0dip</dimen>
+    <dimen name="dm1">96.369995dip</dimen>
+    <dimen name="dm3">68.0dip</dimen>
+    <dimen name="dme">33.669983dip</dimen>
+    <dimen name="dmf">30.0dip</dimen>
+    <dimen name="dni">71.0dip</dimen>
+    <dimen name="do6">-4.0dip</dimen>
+    <dimen name="do7">44.0dip</dimen>
+    <dimen name="dz3">704.39844dip</dimen>
+    <dimen name="eag">102.0dip</dimen>
+</resources>

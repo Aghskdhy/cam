@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bom">20.329987dip</dimen>
+    <dimen name="boo">51.50998dip</dimen>
+    <dimen name="bpe">15.332977dip</dimen>
+    <dimen name="bq6">15.461975dip</dimen>
+    <dimen name="c1r">38.0dip</dimen>
+    <dimen name="c91">55.45999dip</dimen>
+    <dimen name="c_a">3.0dip</dimen>
+    <dimen name="cog">36.439972dip</dimen>
+    <dimen name="col">36.0dip</dimen>
+    <dimen name="crl">112.0dip</dimen>
+    <dimen name="cru">12.0dip</dimen>
+    <dimen name="crv">70.0dip</dimen>
+    <dimen name="csg">14.549988dip</dimen>
+    <dimen name="csi">14.549988dip</dimen>
+    <dimen name="cvv">186.44199dip</dimen>
+    <dimen name="cvw">152.436dip</dimen>
+    <dimen name="cwc">10.909973dip</dimen>
+    <dimen name="dcc">14.699982sp</dimen>
+    <dimen name="dcf">15.0dip</dimen>
+    <dimen name="dcz">14.299988sp</dimen>
+    <dimen name="dni">72.0dip</dimen>
+    <dimen name="do6">-17.0dip</dimen>
+    <dimen name="dob">95.22dip</dimen>
+    <dimen name="dr6">5.0dip</dimen>
+    <dimen name="dvb">34.95999dip</dimen>
+    <dimen name="dwd">0.0dip</dimen>
+    <dimen name="ecf">10.909973dip</dimen>
+    <dimen name="ecx">13.439972dip</dimen>
+    <dimen name="emk">17.142975dip</dimen>
+</resources>

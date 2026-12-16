@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:background="?ue" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textAppearance="@style/ikx" android:id="@id/uw" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/d_m" android:layout_marginBottom="@dimen/d_m" android:textAlignment="viewStart" />
+</LinearLayout>

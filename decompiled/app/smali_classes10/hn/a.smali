@@ -1,0 +1,149 @@
+.class public final Lhn/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lhn/c;
+
+
+# instance fields
+.field public final a:Lqi/a;
+
+.field public final b:LLr/d;
+
+.field public final c:Landroidx/lifecycle/t;
+
+
+# direct methods
+.method public constructor <init>(Lqi/a;LLr/d;Landroidx/lifecycle/t;)V
+    .locals 1
+
+    const-string v0, "displayRepo"
+
+    invoke-static {p2, v0}, LFv/o;->h(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lhn/a;->a:Lqi/a;
+
+    iput-object p2, p0, Lhn/a;->b:LLr/d;
+
+    iput-object p3, p0, Lhn/a;->c:Landroidx/lifecycle/t;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroid/graphics/Rect;)V
+    .locals 3
+
+    iget-object p0, p0, Lhn/a;->a:Lqi/a;
+
+    iget-object v0, p0, Lqi/a;->c:Lcom/android/camera/ui/CardImageView;
+
+    const-string v1, "cardImageView"
+
+    invoke-static {v0, v1}, LFv/o;->g(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    check-cast v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    iget v2, p1, Landroid/graphics/Rect;->top:I
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    iget v2, p1, Landroid/graphics/Rect;->left:I
+
+    invoke-virtual {v1, v2}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginStart(I)V
+
+    invoke-virtual {p1}, Landroid/graphics/Rect;->height()I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->height:I
+
+    invoke-virtual {p1}, Landroid/graphics/Rect;->width()I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->width:I
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    iget-object p0, p0, Lqi/a;->c:Lcom/android/camera/ui/CardImageView;
+
+    invoke-virtual {p1}, Landroid/graphics/Rect;->width()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setMaxWidth(I)V
+
+    invoke-virtual {p1}, Landroid/graphics/Rect;->height()I
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setMaxHeight(I)V
+
+    return-void
+
+    :cond_0
+    new-instance p0, Ljava/lang/NullPointerException;
+
+    const-string p1, "null cannot be cast to non-null type android.widget.FrameLayout.LayoutParams"
+
+    invoke-direct {p0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final b()V
+    .locals 3
+
+    sget-object v0, LLr/b;->b:LLr/b;
+
+    iget-object v1, p0, Lhn/a;->b:LLr/d;
+
+    invoke-virtual {v1, v0}, LLr/d;->a(LLr/b;)Lbx/j0;
+
+    move-result-object v0
+
+    new-instance v1, Lhn/a$a;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, p0, v2}, Lhn/a$a;-><init>(Lhn/a;Ltv/e;)V
+
+    iget-object p0, p0, Lhn/a;->c:Landroidx/lifecycle/t;
+
+    invoke-static {v0, p0, v2, v1}, LWr/U;->a(Lbx/g;LYw/D;LYw/A;LEv/p;)LYw/C0;
+
+    return-void
+.end method
+
+.method public final c()V
+    .locals 2
+
+    sget-object v0, LLr/b;->b:LLr/b;
+
+    iget-object v1, p0, Lhn/a;->b:LLr/d;
+
+    invoke-virtual {v1, v0}, LLr/d;->a(LLr/b;)Lbx/j0;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Lbx/j0;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/graphics/Rect;
+
+    invoke-virtual {p0, v0}, Lhn/a;->a(Landroid/graphics/Rect;)V
+
+    return-void
+.end method

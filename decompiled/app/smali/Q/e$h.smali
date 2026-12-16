@@ -1,0 +1,30 @@
+.class public final LQ/e$h;
+.super LQ/e;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = LQ/e;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "h"
+.end annotation
+
+
+# virtual methods
+.method public final e(FJLA3/F2;Landroid/view/View;)Z
+    .locals 0
+
+    invoke-virtual/range {p0 .. p5}, LQ/e;->d(FJLA3/F2;Landroid/view/View;)F
+
+    move-result p1
+
+    invoke-virtual {p5, p1}, Landroid/view/View;->setRotationY(F)V
+
+    iget-boolean p0, p0, LN/o;->h:Z
+
+    return p0
+.end method
