@@ -31,7 +31,7 @@ jobs:
       MODULE_APP_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.module_app_path || 'system/system/priv-app/MiuiCamera/MiuiCamera.apk' }}
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check source compatibility assumptions
         run: python3 port/surya/check_source.py
@@ -54,13 +54,13 @@ jobs:
           echo "Using target: /$MODULE_APP_PATH"
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Android build tools
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install zipalign and apksigner
         shell: bash
