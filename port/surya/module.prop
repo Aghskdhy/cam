@@ -1,0 +1,6 @@
+id=leica5_surya_ksunext
+name=Leica Camera 5.0 for POCO surya (LineageOS 22.2)
+version=5.0.001170.0-ksunext.1
+versionCode=500011702
+author=Aghskdhy/cam
+description=KernelSU Next module for LineageOS 22.2/API 35 with limited MIUI compatibility fallbacks; device testing required.

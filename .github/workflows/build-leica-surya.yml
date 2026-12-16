@@ -1,0 +1,151 @@
+name: Build Leica 5.0 KernelSU Next module (surya / LineageOS 22.2)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/build-leica-surya.yml"
+      - "decompiled/Leica 5.0/**"
+      - "port/surya/**"
+  workflow_dispatch:
+    inputs:
+      module_app_path:
+        description: "Target APK path without leading slash (from pm path); default is a new system priv-app path"
+        required: true
+        default: "system/priv-app/LeicaCamera/LeicaCamera.apk"
+        type: string
+      apktool_version:
+        description: "Apktool version"
+        required: true
+        default: "2.10.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APKTOOL_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.apktool_version || '2.10.0' }}
+      MODULE_APP_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.module_app_path || 'system/priv-app/LeicaCamera/LeicaCamera.apk' }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Check source compatibility assumptions
+        run: python3 port/surya/check_source.py
+
+      - name: Validate target path
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$MODULE_APP_PATH" in
+            system/*|system_ext/*|product/*) ;;
+            *) echo "module_app_path must start with system/, system_ext/, or product/" >&2; exit 1 ;;
+          esac
+          case "/$MODULE_APP_PATH/" in
+            *"/../"*|*"//"*) echo "Invalid path" >&2; exit 1 ;;
+          esac
+          case "$MODULE_APP_PATH" in
+            *.apk) ;;
+            *) echo "module_app_path must end in .apk" >&2; exit 1 ;;
+          esac
+          echo "KernelSU Next module target: /$MODULE_APP_PATH"
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v4
+
+      - name: Install zipalign and apksigner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;35.0.0"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+
+      - name: Download Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o apktool.jar \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+          java -jar apktool.jar --version
+
+      - name: Install pinned framework-res for Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/frameworks
+          # This is the repository's pinned MIUI/API 31 framework, not LOS 22.2's API 35 framework.
+          curl -fL --retry 3 -o build/framework-res.apk \
+            "https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/5d03062e4601a05129df7b7937fa26c4eba791bc/system/system/framework/framework-res.apk"
+          unzip -t build/framework-res.apk >/dev/null
+          java -jar apktool.jar if -p build/frameworks build/framework-res.apk
+
+      - name: Rebuild, align, and sign APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          java -Xmx6g -jar apktool.jar b -f -p build/frameworks "decompiled/Leica 5.0" -o build/LeicaCamera-unsigned.apk
+          zipalign -f -p 4 build/LeicaCamera-unsigned.apk build/LeicaCamera-aligned.apk
+          keytool -genkeypair -keystore build/testkey.jks -storepass android -keypass android \
+            -alias leica-surya -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Leica Surya Test Build, OU=Local, O=Local, C=ID"
+          apksigner sign --ks build/testkey.jks --ks-key-alias leica-surya \
+            --ks-pass pass:android --key-pass pass:android \
+            --out build/LeicaCamera.apk build/LeicaCamera-aligned.apk
+          apksigner verify --verbose build/LeicaCamera.apk
+          test "$(aapt dump badging build/LeicaCamera.apk | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" | head -n1)" = "com.android.camera"
+
+      - name: Assemble KernelSU Next module
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/leica5-surya-ksunext"
+          case "$MODULE_APP_PATH" in
+            system/*) overlay_path="$MODULE_APP_PATH"; permission_path="system/etc/permissions/privapp-permissions-leica-camera.xml" ;;
+            product/*) overlay_path="system/$MODULE_APP_PATH"; permission_path="system/product/etc/permissions/privapp-permissions-leica-camera.xml" ;;
+            system_ext/*) overlay_path="system/$MODULE_APP_PATH"; permission_path="system/system_ext/etc/permissions/privapp-permissions-leica-camera.xml" ;;
+          esac
+          mkdir -p "$stage/$(dirname "$overlay_path")" "$stage/$(dirname "$permission_path")"
+          cp build/LeicaCamera.apk "$stage/$overlay_path"
+          printf '%s\n' "/$MODULE_APP_PATH" > "$stage/target_apk_path"
+          cat > "$stage/$permission_path" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <permissions>
+            <privapp-permissions package="com.android.camera">
+              <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+              <permission name="android.permission.WRITE_MEDIA_STORAGE"/>
+              <permission name="android.permission.INTERACT_ACROSS_USERS"/>
+              <permission name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+              <permission name="android.permission.DEVICE_POWER"/>
+              <permission name="android.permission.CONTROL_DISPLAY_BRIGHTNESS"/>
+              <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+              <permission name="android.permission.INJECT_EVENTS"/>
+              <permission name="android.permission.SYSTEM_CAMERA"/>
+            </privapp-permissions>
+          </permissions>
+          XML
+          cp port/surya/module.prop "$stage/module.prop"
+          cp port/surya/customize.sh "$stage/customize.sh"
+          chmod 0644 "$stage/$overlay_path" "$stage/$permission_path" "$stage/module.prop" "$stage/target_apk_path"
+          chmod 0755 "$stage/customize.sh"
+          (cd "$stage" && zip -qr9 "$GITHUB_WORKSPACE/leica5-surya-kernelsu-next.zip" .)
+          unzip -t leica5-surya-kernelsu-next.zip
+          unzip -l leica5-surya-kernelsu-next.zip
+          sha256sum leica5-surya-kernelsu-next.zip
+
+      - name: Upload test module
+        uses: actions/upload-artifact@v4
+        with:
+          name: leica5-surya-kernelsu-next
+          path: leica5-surya-kernelsu-next.zip
+          if-no-files-found: error
+          retention-days: 14
