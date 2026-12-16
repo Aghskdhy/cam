@@ -999,45 +999,16 @@
     const v0, 0x22a3d030
 
     :try_start_0
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v1, Lcom/mi/device/Surya;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "\ud053\ud05f\ud05d\ud01e\ud05d\ud059\ud01e\ud054\ud055\ud046\ud059\ud053\ud055\ud01e"
-
-    invoke-static {v0, v2}, LC9/n;->k(ILjava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    sget-object v2, LAv/c;->c:Ljava/lang/String;
-
-    invoke-static {v2}, LAv/c;->h(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Leg/c;->a(Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Class;->newInstance()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, L럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣;
+    invoke-direct {v1}, Lcom/mi/device/Surya;-><init>()V
 
     sput-object v1, LAv/c;->b:L럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣;
 
     sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     sput-object v1, LAv/c;->a:Ljava/lang/Boolean;
+
     :try_end_0
     .catch Ljava/lang/ClassNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_0
