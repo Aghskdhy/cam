@@ -2,7 +2,7 @@ name: Build MiuiCamera module
 
 on:
   # The push trigger registers the workflow (workflow_dispatch alone is not
-  # dispatchable until the file has run once or lands on the default branch).
+  # dispatchable until the workflow file has run once or exists on the default branch).
   push:
     branches:
       - arena/b36615fc-cam
@@ -14,6 +14,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,12 +27,25 @@ jobs:
 
       - name: Build APK with apktool
         run: |
-          curl -fsSL -o apktool.jar \
-            https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar
-          java -Xmx3g -jar apktool.jar b "decompiled/Leica 6.7" -o unsigned.apk
+          set -o pipefail
+          # 2.10.0 matches the version the sources were decoded with.
+          curl -fL --retry 3 -o apktool.jar \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar"
+          java -jar apktool.jar --version
+          if ! java -Xmx3g -jar apktool.jar b "decompiled/Leica 6.7" -o unsigned.apk 2>&1 | tee apktool.log; then
+            {
+              echo "### apktool build failed"
+              echo '```'
+              tail -n 80 apktool.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::apktool build failed: $(tail -n 5 apktool.log | tr '\n' ' ')"
+            exit 1
+          fi
 
       - name: 16 KB page-align and sign
         run: |
+          set -euo pipefail
           BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           echo "Using build-tools: $BT"
           "$BT/zipalign" -f -P 16 -v 4 unsigned.apk aligned.apk
@@ -53,12 +67,15 @@ jobs:
 
       - name: Assemble KernelSU module
         run: |
+          set -euo pipefail
           mkdir -p .work/extras/module/system/priv-app/MiuiCamera out
           cp leica67_surya_signed.apk .work/extras/module/system/priv-app/MiuiCamera/MiuiCamera.apk
           (cd .work/extras/module && zip -r9 "$GITHUB_WORKSPACE/out/miuicamera_leica67_surya_v1.zip" .)
+          unzip -t out/miuicamera_leica67_surya_v1.zip > /dev/null
 
       - name: Checksums
         run: |
+          set -euo pipefail
           sha256sum leica67_surya_signed.apk out/miuicamera_leica67_surya_v1.zip | tee checksums.txt
           {
             echo "## MiuiCamera Leica 6.7 (surya)"
@@ -75,11 +92,13 @@ jobs:
             leica67_surya_signed.apk
             out/miuicamera_leica67_surya_v1.zip
             checksums.txt
+          if-no-files-found: error
 
       - name: Publish to mirror release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           gh release upload mirror \
             leica67_surya_signed.apk \
             out/miuicamera_leica67_surya_v1.zip \
