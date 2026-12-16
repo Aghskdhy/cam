@@ -1,6 +1,11 @@
 name: Build Leica 5.0 Magisk module (surya)
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/build-leica-surya.yml"
+      - "decompiled/Leica 5.0/**"
+      - "port/surya/**"
   workflow_dispatch:
     inputs:
       module_app_path:
@@ -22,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      APKTOOL_VERSION: ${{ inputs.apktool_version }}
-      MODULE_APP_PATH: ${{ inputs.module_app_path }}
+      APKTOOL_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.apktool_version || '2.10.0' }}
+      MODULE_APP_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.module_app_path || 'system/system/priv-app/MiuiCamera/MiuiCamera.apk' }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4

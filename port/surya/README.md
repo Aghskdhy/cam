@@ -21,9 +21,9 @@ This directory records the port target and the repeatable Magisk packaging path 
 ## Build a test Magisk ZIP
 
 1. On the phone, run `adb shell pm path com.android.camera` on a clean stock install and compare it with the dump path `/system/system/priv-app/MiuiCamera/MiuiCamera.apk`. If it reports `/data/app/...`, that is an updated copy, not the factory system location; find the factory path before continuing.
-2. Push this branch to GitHub, then run **Actions → Build Leica 5.0 Magisk module (surya) → Run workflow**. The default `module_app_path` matches the camera location in the supplied dump.
-3. If the phone's factory path differs, set `module_app_path` to that path without its leading slash.
-4. Download the workflow artifact `leica5-surya-magisk` and install it using Magisk. Keep a recovery/fastboot route available in case the replacement fails to scan.
+2. Open a pull request from this branch; the `pull_request` build runs automatically using the dump's default app path. The workflow's `workflow_dispatch` button becomes available after the workflow is merged into the default branch.
+3. If the phone's factory path differs, set `module_app_path` to that path without its leading slash when dispatching manually; for a PR build, edit the workflow default first.
+4. Download the workflow artifact `leica5-surya-magisk` from the completed run and install it using Magisk. Keep a recovery/fastboot route available in case the replacement fails to scan.
 
 The workflow downloads the Android 12 `framework-res.apk` from the supplied dump (pinned to its file commit), installs it as Apktool framework ID 1, rebuilds with Apktool 2.10.0, zipaligns and signs with an ephemeral test key, then places the APK at the supplied system path in a Magisk installer ZIP. **That signature is not Xiaomi's platform signature.** MIUI signature-protected permissions or package-signature checks may fail; the ZIP is a test build, not a verified drop-in replacement. There is no Xiaomi signing key in this repository, and no on-device smoke test has been run here.
 
