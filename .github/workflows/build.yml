@@ -31,19 +31,34 @@ jobs:
         run: |
           mkdir -p tools
           cp ".work/extras/tools/apktool.jar" tools/apktool.jar
-          echo "::notice::bundled apktool sha256 $(sha256sum tools/apktool.jar | cut -d' ' -f1)"
-          echo "::notice::nproc $(nproc) / java $(java -version 2>&1 | head -1)"
-          echo "::notice::smali count $(find "$TREE" -name '*.smali' | wc -l)"
-          echo "::notice::Lf/d.smali sha256 $(sha256sum "$TREE/smali_classes4/Lf/d.smali" | cut -d' ' -f1)"
+          echo "::notice::apktool sha256 $(sha256sum tools/apktool.jar | cut -d' ' -f1)"
 
-      - name: Build APK with apktool (pinned CPU, retried)
+      - name: Install framework (surya A15)
+        run: |
+          mkdir -p ci-frameworks
+          curl -fL --retry 3 -o ci-frameworks/framework-res.apk \
+            "https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/5d03062e4601a05129df7b7937fa26c4eba791bc/system/system/framework/framework-res.apk" \
+            || { echo "::error::framework download failed"; exit 1; }
+          java -jar tools/apktool.jar if -p ci-frameworks ci-frameworks/framework-res.apk
+          echo "::notice::frameworks: $(ls ci-frameworks)"
+
+      - name: Preflight
+        run: |
+          echo "::notice::dex files: $(ls "$TREE/build/apk/"classes*.dex | wc -l)"
+          echo "::notice::dex sha classes4 $(sha256sum "$TREE/build/apk/classes4.dex" | cut -d' ' -f1)"
+
+      - name: Build APK with apktool (prebuilt dex, smali skipped)
         run: |
           set -o pipefail
           ok=""
           for attempt in 1 2 3; do
-            echo "::notice::apktool attempt $attempt (ActiveProcessorCount=2)"
-            rm -rf "$TREE/build"
-            if java -XX:ActiveProcessorCount=2 -Xmx3g -jar tools/apktool.jar b "$TREE" -o "$OUT_APK" 2>&1 | tee build.log; then
+            echo "::notice::apktool attempt $attempt"
+            # make smali older than committed dexes so apktool skips assembly
+            for d in "$TREE"/smali "$TREE"/smali_classes*; do
+              [ -e "$d" ] && find "$d" -exec touch -d '2001-01-01 00:00:00 UTC' {} +
+            done
+            touch "$TREE"/build/apk/classes*.dex
+            if java -Xmx3g -jar tools/apktool.jar b -p ci-frameworks "$TREE" -o "$OUT_APK" 2>&1 | tee build.log; then
               ok=1
               break
             fi
@@ -54,6 +69,7 @@ jobs:
             echo "::error::apktool failed after 3 attempts"
             exit 1
           fi
+          echo "::notice::Smaling count in build log: $(grep -c 'Smaling' build.log || true)"
 
       - name: zipalign
         run: |
