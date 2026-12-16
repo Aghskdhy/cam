@@ -27,57 +27,65 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Tooling (compare bundled vs official apktool)
+      - name: Tooling
         run: |
           mkdir -p tools
           cp ".work/extras/tools/apktool.jar" tools/apktool.jar
-          curl -fL --retry 3 -o tools/apktool-official.jar \
-            https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar
           echo "::notice::bundled apktool sha256 $(sha256sum tools/apktool.jar | cut -d' ' -f1)"
-          echo "::notice::official apktool sha256 $(sha256sum tools/apktool-official.jar | cut -d' ' -f1)"
-          java -jar tools/apktool.jar --version
-          java -jar tools/apktool-official.jar --version
-
-      - name: Preflight diagnostics
-        run: |
+          echo "::notice::nproc $(nproc) / java $(java -version 2>&1 | head -1)"
+          echo "::notice::smali count $(find "$TREE" -name '*.smali' | wc -l)"
           echo "::notice::Lf/d.smali sha256 $(sha256sum "$TREE/smali_classes4/Lf/d.smali" | cut -d' ' -f1)"
-          echo "::notice::smali_classes4 count $(find "$TREE/smali_classes4" -name '*.smali' | wc -l)"
-          echo "::notice::tree smali count $(find "$TREE" -name '*.smali' | wc -l)"
-          echo "::notice::nproc $(nproc) java $(java -version 2>&1 | head -1)"
-          find "$TREE" -name '*.orig' | head -5
-          git status --porcelain | head -5 || true
 
-      - name: Build with official apktool (control, failure tolerated)
-        id: build_official
-        continue-on-error: true
+      - name: Build APK with apktool (pinned CPU, retried)
         run: |
           set -o pipefail
-          java -Xmx3g -jar tools/apktool-official.jar b "$TREE" -o "$OUT_APK" 2>&1 | tee build_official.log \
-            || { echo "::error::OFFICIAL JAR FAILED"; tail -n 40 build_official.log | sed 's/^/::error::/'; exit 1; }
-
-      - name: Build APK with bundled apktool
-        run: |
-          set -o pipefail
-          rm -f "$OUT_APK"
-          java -Xmx3g -jar tools/apktool.jar b "$TREE" -o "$OUT_APK" 2>&1 | tee build.log \
-            || { echo "::error::BUNDLED JAR FAILED"; tail -n 40 build.log | sed 's/^/::error::/'; exit 1; }
+          ok=""
+          for attempt in 1 2 3; do
+            echo "::notice::apktool attempt $attempt (ActiveProcessorCount=2)"
+            rm -rf "$TREE/build"
+            if java -XX:ActiveProcessorCount=2 -Xmx3g -jar tools/apktool.jar b "$TREE" -o "$OUT_APK" 2>&1 | tee build.log; then
+              ok=1
+              break
+            fi
+            echo "::error::apktool attempt $attempt failed"
+            tail -n 30 build.log | sed 's/^/::error::/'
+          done
+          if [ -z "$ok" ]; then
+            echo "::error::apktool failed after 3 attempts"
+            exit 1
+          fi
 
       - name: zipalign
         run: |
-          build-tools35=$(ls -d "$ANDROID_HOME/build-tools"/35* | head -n1)
-          "$build-tools35/zipalign" -f -P 16 -v 4 "$OUT_APK" aligned.apk
+          set -o pipefail
+          ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -name zipalign -type f | sort -V | tail -1)
+          echo "::notice::using $ZIPALIGN"
+          if [ -z "$ZIPALIGN" ]; then
+            echo "::error::zipalign not found under $ANDROID_HOME/build-tools"
+            ls -la "$ANDROID_HOME/build-tools" | sed 's/^/::error::/'
+            exit 1
+          fi
+          "$ZIPALIGN" -f -P 16 -v 4 "$OUT_APK" aligned.apk 2>&1 | tee zipalign.log \
+            || { tail -n 40 zipalign.log | sed 's/^/::error::/'; exit 1; }
           mv aligned.apk "$OUT_APK"
 
       - name: Sign APK (v1+v2+v3)
         run: |
+          set -o pipefail
           base64 -d .work/extras/debug.jks.b64 > debug.jks
-          apksigner=$ANDROID_HOME/build-tools/36.0.0/apksigner
-          "$apksigner" sign --ks debug.jks --ks-pass pass:android --key-pass pass:android \
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          echo "::notice::using $APKSIGNER"
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::apksigner not found"
+            exit 1
+          fi
+          "$APKSIGNER" sign --ks debug.jks --ks-pass pass:android --key-pass pass:android \
             --ks-key-alias androiddebugkey \
             --min-sdk-version 29 --v1-signing-enabled true \
             --v2-signing-enabled true --v3-signing-enabled true \
-            --out "$SIGNED_APK" "$OUT_APK"
-          "$apksigner" verify --print-certs "$SIGNED_APK"
+            --out "$SIGNED_APK" "$OUT_APK" 2>&1 | tee sign.log \
+            || { tail -n 40 sign.log | sed 's/^/::error::/'; exit 1; }
+          "$APKSIGNER" verify --print-certs "$SIGNED_APK"
 
       - name: Package KernelSU module
         run: |
@@ -117,3 +125,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload mirror "$SIGNED_APK" "$MODULE_ZIP" --clobber
+
+      - name: Upload dexes on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apktool-failure-dex
+          path: |
+            decompiled/Leica 6.7/build/apk/*.dex
+          if-no-files-found: ignore
