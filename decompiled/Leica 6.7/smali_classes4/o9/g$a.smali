@@ -1,0 +1,61 @@
+.class public final Lo9/g$a;
+.super Lo9/a$b;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lo9/g;->E()Lo9/a$b;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lo9/g;
+
+
+# direct methods
+.method public constructor <init>(Lo9/g;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lo9/g$a;->a:Lo9/g;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final b(Ldi/r;)V
+    .locals 1
+
+    iget-object p1, p1, Ldi/r;->e:Lcom/xiaomi/camera/core/ExifData;
+
+    invoke-virtual {p1}, Lcom/xiaomi/camera/core/ExifData;->getPictureInfo()LCh/f;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p1, LCh/f;->M:Z
+
+    iget-object p0, p0, Lo9/g$a;->a:Lo9/g;
+
+    iget-object p0, p0, Lo9/a;->C:Ln9/I1;
+
+    iget-object p0, p0, Ln9/I1;->g:Ln9/I1$a;
+
+    iget-object p0, p0, Ln9/I1$a;->q:[I
+
+    iput-object p0, p1, LCh/f;->L:[I
+
+    :cond_0
+    return-void
+.end method

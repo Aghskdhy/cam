@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/fip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/fir" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/mtrl_calendar_frame" android:paddingLeft="@dimen/dh1" android:paddingRight="@dimen/dh1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dh1" android:paddingEnd="@dimen/dh1" />
+</LinearLayout>

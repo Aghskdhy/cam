@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="@dimen/eha" android:layout_height="@dimen/egr" android:minHeight="@dimen/egr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="center" android:id="@id/tv_top_expandable_item" android:layout_width="wrap_content" android:layout_height="@dimen/ecs" android:scaleType="centerInside" android:minWidth="@dimen/ecs" app:b9i="@color/top_item_color" />
+</FrameLayout>

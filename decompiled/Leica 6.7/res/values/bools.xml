@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="be4">true</bool>
+    <bool name="be5">true</bool>
+    <bool name="be6">false</bool>
+    <bool name="be7">true</bool>
+    <bool name="be8">true</bool>
+    <bool name="be9">false</bool>
+    <bool name="be_">true</bool>
+    <bool name="bea">true</bool>
+    <bool name="beb">false</bool>
+    <bool name="a">true</bool>
+    <bool name="b">false</bool>
+    <bool name="bec">false</bool>
+    <bool name="bed">true</bool>
+    <bool name="bee">true</bool>
+    <bool name="bef">false</bool>
+    <bool name="beg">true</bool>
+    <bool name="beh">false</bool>
+    <bool name="bei">false</bool>
+    <bool name="bej">false</bool>
+</resources>

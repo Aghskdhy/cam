@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bz_">5.0dip</dimen>
+    <dimen name="dm3">65.0dip</dimen>
+    <dimen name="dni">44.0dip</dimen>
+</resources>

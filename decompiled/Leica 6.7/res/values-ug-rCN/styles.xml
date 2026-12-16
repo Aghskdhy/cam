@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ix6" parent="@style/itg">
+        <item name="android:textAppearance">@style/iky</item>
+        <item name="android:textColor">?yd</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:maxLines">4</item>
+        <item name="android:fontFamily">@string/h5g</item>
+        <item name="android:textDirection">locale</item>
+        <item name="android:breakStrategy">balanced</item>
+    </style>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="@color/black" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/root" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.airbnb.lottie.LottieAnimationView android:id="@id/lottie_view" android:layout_width="@dimen/dvq" android:layout_height="@dimen/dvm" android:layout_marginTop="@dimen/dvn" android:scaleType="centerInside" />
+        <TextView android:textSize="@dimen/dvp" android:textColor="@color/white_alpha_40" android:id="@id/b5l" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/e_b" />
+        <FrameLayout android:id="@id/exit_view" android:layout_width="@dimen/bxp" android:layout_height="@dimen/bxp" android:layout_marginTop="@dimen/bxo">
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_flat_tip_close" android:contentDescription="@string/h5u" />
+        </FrameLayout>
+        <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/arrow_root" android:paddingTop="@dimen/cac" android:paddingBottom="@dimen/cac" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/c_n" android:paddingStart="@dimen/cab" android:paddingEnd="@dimen/cab">
+            <com.airbnb.lottie.LottieAnimationView android:id="@id/arrow" android:layout_width="@dimen/ca0" android:layout_height="@dimen/ca0" android:scaleType="centerInside" android:elevation="2.0dip" />
+            <com.android.camera.fragment.presentation.LinearGradientSlideView android:id="@id/slide_mask" android:layout_width="@dimen/ca1" android:layout_height="fill_parent" android:layout_marginEnd="@dimen/ca5" android:elevation="1.0dip" />
+            <com.android.camera.ui.ScrollTextview android:textSize="@dimen/ca_" android:textColor="@color/white" android:ellipsize="marquee" android:id="@id/slide_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/ca7" android:text="@string/go1" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever" android:layout_marginEnd="@dimen/ca6" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

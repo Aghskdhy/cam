@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.xiaomi.camera.ui.widget.StrokeAdaptiveTextView android:textSize="@dimen/efh" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/eff" android:includeFontPadding="false" android:textDirection="ltr" app:b2h="@color/alpha24_black" app:b2i="@dimen/efg"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

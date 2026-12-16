@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<miuix.appcompat.app.AdaptRoundButtonDrawable app:mx="@dimen/d0l" app:nb="@dimen/cze" app:yg="0.3" app:ak5="true" app:amb="1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <child>
+        <miuix.appcompat.app.AlphaBlendingDrawable android:height="@dimen/czh" app:i8="1.0" app:pg="1.0" app:yg="0.3" app:a4v="1.0" app:a7t="1.0" app:a7u="1.0" app:ajb="@color/miuix_appcompat_button_bg_color_warn_normal_dark" app:amb="1.0" app:arh="1.0" />
+    </child>
+</miuix.appcompat.app.AdaptRoundButtonDrawable>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<miuix.appcompat.internal.app.widget.SearchActionModeView android:id="@id/search_panel" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="@dimen/d73" android:paddingStart="@dimen/d6v" style="@style/j27"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="@dimen/d6z">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/search_text_cancel" android:contentDescription="@string/h58" android:layout_marginStart="@dimen/d6s" android:layout_marginEnd="@dimen/d6r" android:layout_alignParentEnd="true" app:b0j="?aj0" style="?aj4" />
+        <LinearLayout android:gravity="center_vertical" android:id="@id/search_container" android:background="?aiy" android:addStatesFromChildren="true" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="?aij" android:scaleType="centerInside" android:paddingStart="@dimen/d2w" android:paddingEnd="@dimen/d2v" />
+            <miuix.androidbasewidget.widget.ClearableEditText android:textSize="@dimen/d6u" android:textColorHint="?auu" android:ellipsize="end" android:gravity="center_vertical" android:id="@android:id/input" android:background="@null" android:scrollbars="none" android:layout_width="0.0dip" android:layout_height="fill_parent" android:drawablePadding="@dimen/d2y" android:layout_weight="1.0" android:textDirection="locale" android:paddingStart="0.0dip" app:zh="?r4" />
+        </LinearLayout>
+    </RelativeLayout>
+</miuix.appcompat.internal.app.widget.SearchActionModeView>

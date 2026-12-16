@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ijk">
+        <item name="android:textAppearance">@style/ilu</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="ijl">
+        <item name="android:textAppearance">@style/ilr</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+        <item name="aym">@dimen/d93</item>
+    </style>
+    <style name="ijv">
+        <item name="android:textAppearance">@style/ilv</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="ijw">
+        <item name="android:textAppearance">@style/ils</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="ikk">
+        <item name="android:textAppearance">@style/ilw</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="ikl">
+        <item name="android:textAppearance">@style/ilt</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="ilr" parent="@style/ikq">
+        <item name="android:textSize">@dimen/d8p</item>
+        <item name="android:textColor">?gq</item>
+        <item name="android:fontFamily">@string/h5g</item>
+        <item name="android:fallbackLineSpacing">true</item>
+    </style>
+    <style name="itw" parent="@style/itg">
+        <item name="android:textAppearance">@style/ilj</item>
+        <item name="android:textSize">@dimen/d7m</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center|top</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">0.0dip</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:singleLine">false</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:shadowDx">0.0</item>
+        <item name="android:shadowDy">1.0</item>
+        <item name="android:shadowRadius">1.0</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+</resources>

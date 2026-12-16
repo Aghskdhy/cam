@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/area_head" android:layout_width="wrap_content" android:layout_height="wrap_content" app:abw="parent" app:ac0="parent" />
+    <FrameLayout android:id="@id/area_title" android:layout_width="wrap_content" android:layout_height="wrap_content" app:ab7="@id/area_head" app:abc="parent" app:abm="1.0" app:abv="@id/area_head" app:ac0="@id/area_head" app:ac1="0.0" />
+    <FrameLayout android:id="@id/area_content" android:layout_width="wrap_content" android:layout_height="wrap_content" app:abw="@id/area_head" app:abz="@id/area_head" />
+    <FrameLayout android:id="@id/area_comment" android:layout_width="wrap_content" android:layout_height="wrap_content" app:a4f="end" app:abw="@id/area_content" app:abz="@id/area_content" />
+</androidx.constraintlayout.widget.ConstraintLayout>

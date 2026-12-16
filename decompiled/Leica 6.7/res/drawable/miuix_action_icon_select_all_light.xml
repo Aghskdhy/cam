@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable app:b3w="true" app:b3x="@dimen/db_" app:b3y="@dimen/dbq" app:b41="@dimen/dbe" app:b42="@dimen/dbr" app:b45="@dimen/dbb" app:b46="@dimen/dbd" app:b4b="󰀭" app:b4c="@color/miuix_default_color_action_icon_tint_light" class="miuix.theme.symbol.SymbolDrawable" xmlns:app="http://schemas.android.com/apk/res-auto" />

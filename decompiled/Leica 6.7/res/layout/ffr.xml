@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <miuix.appcompat.app.CalendarFlexibleLayout android:id="@id/header_root" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/d0a" android:importantForAccessibility="yes" android:paddingHorizontal="@dimen/d05" android:paddingVertical="@dimen/d07">
+        <TextView android:id="@id/header_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="viewStart" style="@style/iqq" />
+        <TextView android:id="@id/header_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/d02" style="@style/iqp" />
+        <TextView android:id="@id/header_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/d06" style="@style/iqp" />
+    </miuix.appcompat.app.CalendarFlexibleLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/date_picker_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <View android:id="@id/line_date" android:background="@drawable/miuix_appcompat_calendar_date_time_picker_panel_line_bg" android:layout_width="fill_parent" android:layout_height="@dimen/d08" android:layout_marginStart="@dimen/d09" android:layout_marginEnd="@dimen/d09" />
+        <miuix.pickerwidget.widget.DatePicker android:layout_gravity="center_horizontal" android:id="@id/date_picker" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/time_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <View android:id="@id/line_time" android:background="@drawable/miuix_appcompat_calendar_date_time_picker_panel_line_bg" android:layout_width="fill_parent" android:layout_height="@dimen/d08" android:layout_marginStart="@dimen/d09" android:layout_marginEnd="@dimen/d09" />
+        <miuix.pickerwidget.widget.TimePicker android:layout_gravity="center_horizontal" android:id="@id/time_picker" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</merge>

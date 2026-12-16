@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="@dimen/e4t" app:ab7="parent">
+        <com.android.camera.ui.ColorImageView android:layout_gravity="start|center" android:id="@id/beauty_close" android:layout_width="@dimen/e98" android:layout_height="@dimen/e98" android:src="@drawable/ic_beauty_off_new" android:contentDescription="@string/g2d" android:layout_marginStart="@dimen/bna" />
+        <com.android.camera.ui.ColorImageView android:layout_gravity="end|center" android:id="@id/beauty_compare" android:layout_width="@dimen/e98" android:layout_height="@dimen/e98" android:src="@drawable/ic_beauty_compare_new" android:contentDescription="@string/fob" android:layout_marginEnd="@dimen/bna" />
+        <micamx.compat.ui.widget.seekbar.IndicatorTickedSeekBar android:layout_gravity="center" android:id="@id/combine_slide_view" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="@dimen/bnb" app:baz="@color/zoom_slider_normal_color" app:bb0="@dimen/e_c" app:bb1="@dimen/e55" app:bb2="true" app:bb4="@color/tint_color_yellow_depth2" app:bb6="@dimen/bo9" app:bb8="@dimen/bob" app:bb_="@dimen/e_e" app:bba="100" app:bbb="0" app:bbc="move_tick" app:bbk="@color/black" app:bbn="false" app:bbp="true" app:bbr="true" app:bbs="@dimen/e_j" app:bbt="@color/zoom_slider_normal_color" app:bbu="@dimen/bo5" app:bbv="@dimen/e_j" app:bbw="5.0" app:bbx="@dimen/bof" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

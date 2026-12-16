@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ix1" parent="@style/iiq">
+        <item name="b4g">center</item>
+        <item name="b4z">fixed</item>
+    </style>
+</resources>

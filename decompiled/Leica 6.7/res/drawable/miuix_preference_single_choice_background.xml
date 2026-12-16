@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="@dimen/d_y" android:right="@dimen/d_x">
+        <shape>
+            <solid android:color="?tu" />
+            <corners android:radius="@dimen/d_l" />
+            <padding android:left="?aqq" android:right="?aqp" />
+        </shape>
+    </item>
+</layer-list>

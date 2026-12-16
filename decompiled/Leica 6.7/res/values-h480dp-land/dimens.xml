@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dh0">0.0dip</dimen>
+    <dimen name="dh2">22.0dip</dimen>
+    <dimen name="dh3">48.0dip</dimen>
+    <dimen name="dh7">48.0dip</dimen>
+    <dimen name="dhi">168.0dip</dimen>
+    <dimen name="dhj">0.0dip</dimen>
+</resources>
