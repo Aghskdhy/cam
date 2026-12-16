@@ -129,6 +129,8 @@
 
     sput-boolean v0, LTe/b;->n:Z
 
+:try_start_c
+
     sget-object v0, LTe/b$b;->a:LTe/b;
 
     invoke-virtual {v0}, LTe/b;->N1()Z
@@ -200,11 +202,39 @@
 
     sput-object v0, LTe/b;->p:Ljava/util/HashSet;
 
+:try_end_c
+
+    .catch Ljava/lang/Throwable; {:try_start_c .. :try_end_c} :catch_c
+
+    return-void
+
+    :catch_c
+
+    move-exception v0
+
+    const-string v1, "MCAM_Fix"
+
+    const-string v2, "Te/b clinit degraded - cause logged"
+
+    invoke-static {v1, v2, v0}, Lcom/android/camera/log/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    sget-object v1, LTe/b;->p:Ljava/util/HashSet;
+
+    if-nez v1, :done_cc
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v1, LTe/b;->p:Ljava/util/HashSet;
+
+    :done_cc
+
     return-void
 .end method
 
 .method public constructor <init>()V
-    .locals 1
+    .locals 3
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -224,9 +254,49 @@
 
     iput-object v0, p0, LTe/b;->j:LTe/b$a;
 
+:try_start_k
+
     invoke-static {}, LAv/c;->k()L럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣;
 
     move-result-object v0
+
+:try_end_k
+
+    .catch Ljava/lang/Throwable; {:try_start_k .. :try_end_k} :catch_k
+
+    goto :iput_e
+
+    :catch_k
+
+    move-exception v1
+
+    const-string v2, "MCAM_Fix"
+
+    const-string v0, "Av/c.k failed - raw device-class fallback"
+
+    invoke-static {v2, v0, v1}, Lcom/android/camera/log/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    new-instance v0, L럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣;
+
+    invoke-direct {v0}, L럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣;-><init>()V
+
+    sput-object v0, LAv/c;->b:L럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣;
+
+    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    sput-object v1, LAv/c;->a:Ljava/lang/Boolean;
+
+    sget-object v1, LAv/c;->c:Ljava/lang/String;
+
+    if-nez v1, :skip_cc
+
+    const-string v1, ""
+
+    sput-object v1, LAv/c;->c:Ljava/lang/String;
+
+    :skip_cc
+
+    :iput_e
 
     iput-object v0, p0, LTe/b;->e:L럮럢럠랣럠럤랣럩럨럻럤럮럨랣럮럢럠럠럢럣랣럎럢럠럠럢럣;
 
