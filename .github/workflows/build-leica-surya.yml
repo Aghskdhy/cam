@@ -1,4 +1,4 @@
-name: Build Leica 5.0 Magisk module (surya)
+name: Build Leica 5.0 Magisk module (surya / LineageOS 22.2)
 
 on:
   pull_request:
@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       module_app_path:
-        description: "Factory APK path from `adb shell pm path com.android.camera`, without leading slash (dump default: system/system/priv-app/MiuiCamera/MiuiCamera.apk)"
+        description: "Magisk overlay APK path for LineageOS, without leading slash"
         required: true
-        default: "system/system/priv-app/MiuiCamera/MiuiCamera.apk"
+        default: "system/priv-app/LeicaCamera/LeicaCamera.apk"
         type: string
       apktool_version:
         description: "Apktool version"
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 45
     env:
       APKTOOL_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.apktool_version || '2.10.0' }}
-      MODULE_APP_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.module_app_path || 'system/system/priv-app/MiuiCamera/MiuiCamera.apk' }}
+      MODULE_APP_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.module_app_path || 'system/priv-app/LeicaCamera/LeicaCamera.apk' }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
@@ -51,7 +51,7 @@ jobs:
             *.apk) ;;
             *) echo "module_app_path must end in .apk" >&2; exit 1 ;;
           esac
-          echo "Using target: /$MODULE_APP_PATH"
+          echo "Using Magisk overlay: /$MODULE_APP_PATH"
 
       - name: Set up Java
         uses: actions/setup-java@v6
@@ -108,8 +108,25 @@ jobs:
         run: |
           set -euo pipefail
           stage="$RUNNER_TEMP/leica5-surya-magisk"
-          mkdir -p "$stage/META-INF/com/google/android" "$stage/$(dirname "$MODULE_APP_PATH")"
+          partition="${MODULE_APP_PATH%%/*}"
+          mkdir -p "$stage/META-INF/com/google/android" "$stage/$(dirname "$MODULE_APP_PATH")" "$stage/$partition/etc/permissions"
           cp build/LeicaCamera.apk "$stage/$MODULE_APP_PATH"
+          cat > "$stage/$partition/etc/permissions/privapp-permissions-leica-camera.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <permissions>
+            <privapp-permissions package="com.android.camera">
+              <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+              <permission name="android.permission.WRITE_MEDIA_STORAGE"/>
+              <permission name="android.permission.INTERACT_ACROSS_USERS"/>
+              <permission name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+              <permission name="android.permission.DEVICE_POWER"/>
+              <permission name="android.permission.CONTROL_DISPLAY_BRIGHTNESS"/>
+              <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+              <permission name="android.permission.INJECT_EVENTS"/>
+              <permission name="android.permission.SYSTEM_CAMERA"/>
+            </privapp-permissions>
+          </permissions>
+          XML
           cp port/surya/module.prop "$stage/module.prop"
           cp port/surya/customize.sh "$stage/customize.sh"
           cp port/surya/update-binary "$stage/META-INF/com/google/android/update-binary"

@@ -1,6 +1,6 @@
-id=leica5_surya
-name=Leica Camera 5.0 for POCO X3 NFC (surya)
-version=5.0.001170.0-test.1
+id=leica5_surya_lineage
+name=Leica Camera 5.0 for POCO surya (LineageOS 22.2)
+version=5.0.001170.0-lineage.1
 versionCode=500011701
 author=Aghskdhy/cam
-description=Test Magisk overlay for the Leica Camera 5.0 build on POCO X3 NFC. Built for the exact stock app path supplied at workflow dispatch. Test-signed; device validation required.
+description=LineageOS 22.2/API 35 test port with targeted MIUI compatibility fallbacks; device validation required.

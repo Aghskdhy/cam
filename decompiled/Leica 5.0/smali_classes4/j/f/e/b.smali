@@ -136,14 +136,14 @@
 
     .line 6
     :cond_1
-    instance-of v0, p0, Lmiui/core/view/NestedScrollingParent;
+    instance-of v0, p0, Landroidx/core/view/NestedScrollingParent;
 
     if-eqz v0, :cond_2
 
     .line 7
-    check-cast p0, Lmiui/core/view/NestedScrollingParent;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent;
 
-    invoke-interface {p0, p1, p2, p3, p4}, Lmiui/core/view/NestedScrollingParent;->onNestedFling(Landroid/view/View;FFZ)Z
+    invoke-interface {p0, p1, p2, p3, p4}, Landroidx/core/view/NestedScrollingParent;->onNestedFling(Landroid/view/View;FFZ)Z
 
     move-result p0
 
@@ -221,14 +221,14 @@
 
     .line 6
     :cond_1
-    instance-of v0, p0, Lmiui/core/view/NestedScrollingParent;
+    instance-of v0, p0, Landroidx/core/view/NestedScrollingParent;
 
     if-eqz v0, :cond_2
 
     .line 7
-    check-cast p0, Lmiui/core/view/NestedScrollingParent;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent;
 
-    invoke-interface {p0, p1, p2, p3}, Lmiui/core/view/NestedScrollingParent;->onNestedPreFling(Landroid/view/View;FF)Z
+    invoke-interface {p0, p1, p2, p3}, Landroidx/core/view/NestedScrollingParent;->onNestedPreFling(Landroid/view/View;FF)Z
 
     move-result p0
 
@@ -266,14 +266,14 @@
     .locals 7
 
     .line 1
-    instance-of v0, p0, Lmiui/core/view/NestedScrollingParent2;
+    instance-of v0, p0, Landroidx/core/view/NestedScrollingParent2;
 
     if-eqz v0, :cond_0
 
     .line 2
     move-object v1, p0
 
-    check-cast v1, Lmiui/core/view/NestedScrollingParent2;
+    check-cast v1, Landroidx/core/view/NestedScrollingParent2;
 
     move-object v2, p1
 
@@ -285,7 +285,7 @@
 
     move v6, p5
 
-    invoke-interface/range {v1 .. v6}, Lmiui/core/view/NestedScrollingParent2;->onNestedPreScroll(Landroid/view/View;II[II)V
+    invoke-interface/range {v1 .. v6}, Landroidx/core/view/NestedScrollingParent2;->onNestedPreScroll(Landroid/view/View;II[II)V
 
     goto :goto_0
 
@@ -375,14 +375,14 @@
 
     .line 10
     :cond_3
-    instance-of p5, p0, Lmiui/core/view/NestedScrollingParent;
+    instance-of p5, p0, Landroidx/core/view/NestedScrollingParent;
 
     if-eqz p5, :cond_4
 
     .line 11
-    check-cast p0, Lmiui/core/view/NestedScrollingParent;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent;
 
-    invoke-interface {p0, p1, p2, p3, p4}, Lmiui/core/view/NestedScrollingParent;->onNestedPreScroll(Landroid/view/View;II[I)V
+    invoke-interface {p0, p1, p2, p3, p4}, Landroidx/core/view/NestedScrollingParent;->onNestedPreScroll(Landroid/view/View;II[I)V
 
     :cond_4
     :goto_0
@@ -455,12 +455,12 @@
     move-object v1, p0
 
     .line 1
-    instance-of v0, v1, Lmiui/core/view/NestedScrollingParent3;
+    instance-of v0, v1, Landroidx/core/view/NestedScrollingParent3;
 
     if-eqz v0, :cond_0
 
     .line 2
-    check-cast v1, Lmiui/core/view/NestedScrollingParent3;
+    check-cast v1, Landroidx/core/view/NestedScrollingParent3;
 
     move-object v2, p1
 
@@ -476,7 +476,7 @@
 
     move-object/from16 v8, p7
 
-    invoke-interface/range {v1 .. v8}, Lmiui/core/view/NestedScrollingParent3;->onNestedScroll(Landroid/view/View;IIIII[I)V
+    invoke-interface/range {v1 .. v8}, Landroidx/core/view/NestedScrollingParent3;->onNestedScroll(Landroid/view/View;IIIII[I)V
 
     goto/16 :goto_0
 
@@ -527,14 +527,14 @@
     aput v2, p7, v0
 
     .line 7
-    instance-of v0, v1, Lmiui/core/view/NestedScrollingParent2;
+    instance-of v0, v1, Landroidx/core/view/NestedScrollingParent2;
 
     if-eqz v0, :cond_2
 
     .line 8
     move-object v3, v1
 
-    check-cast v3, Lmiui/core/view/NestedScrollingParent2;
+    check-cast v3, Landroidx/core/view/NestedScrollingParent2;
 
     move-object v4, p1
 
@@ -548,7 +548,7 @@
 
     move/from16 v9, p6
 
-    invoke-interface/range {v3 .. v9}, Lmiui/core/view/NestedScrollingParent2;->onNestedScroll(Landroid/view/View;IIIII)V
+    invoke-interface/range {v3 .. v9}, Landroidx/core/view/NestedScrollingParent2;->onNestedScroll(Landroid/view/View;IIIII)V
 
     goto/16 :goto_0
 
@@ -654,14 +654,14 @@
 
     .line 16
     :cond_5
-    instance-of v0, v1, Lmiui/core/view/NestedScrollingParent;
+    instance-of v0, v1, Landroidx/core/view/NestedScrollingParent;
 
     if-eqz v0, :cond_6
 
     .line 17
     move-object v3, v1
 
-    check-cast v3, Lmiui/core/view/NestedScrollingParent;
+    check-cast v3, Landroidx/core/view/NestedScrollingParent;
 
     move-object v4, p1
 
@@ -673,7 +673,7 @@
 
     move v8, p5
 
-    invoke-interface/range {v3 .. v8}, Lmiui/core/view/NestedScrollingParent;->onNestedScroll(Landroid/view/View;IIII)V
+    invoke-interface/range {v3 .. v8}, Landroidx/core/view/NestedScrollingParent;->onNestedScroll(Landroid/view/View;IIII)V
 
     :cond_6
     :goto_0
@@ -695,14 +695,14 @@
     .locals 1
 
     .line 1
-    instance-of v0, p0, Lmiui/core/view/NestedScrollingParent2;
+    instance-of v0, p0, Landroidx/core/view/NestedScrollingParent2;
 
     if-eqz v0, :cond_0
 
     .line 2
-    check-cast p0, Lmiui/core/view/NestedScrollingParent2;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent2;
 
-    invoke-interface {p0, p1, p2, p3, p4}, Lmiui/core/view/NestedScrollingParent2;->onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;II)V
+    invoke-interface {p0, p1, p2, p3, p4}, Landroidx/core/view/NestedScrollingParent2;->onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;II)V
 
     goto :goto_0
 
@@ -780,14 +780,14 @@
 
     .line 10
     :cond_3
-    instance-of p4, p0, Lmiui/core/view/NestedScrollingParent;
+    instance-of p4, p0, Landroidx/core/view/NestedScrollingParent;
 
     if-eqz p4, :cond_4
 
     .line 11
-    check-cast p0, Lmiui/core/view/NestedScrollingParent;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent;
 
-    invoke-interface {p0, p1, p2, p3}, Lmiui/core/view/NestedScrollingParent;->onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;I)V
+    invoke-interface {p0, p1, p2, p3}, Landroidx/core/view/NestedScrollingParent;->onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;I)V
 
     :cond_4
     :goto_0
@@ -811,14 +811,14 @@
     .locals 1
 
     .line 1
-    instance-of v0, p0, Lmiui/core/view/NestedScrollingParent2;
+    instance-of v0, p0, Landroidx/core/view/NestedScrollingParent2;
 
     if-eqz v0, :cond_0
 
     .line 2
-    check-cast p0, Lmiui/core/view/NestedScrollingParent2;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent2;
 
-    invoke-interface {p0, p1, p2, p3, p4}, Lmiui/core/view/NestedScrollingParent2;->onStartNestedScroll(Landroid/view/View;Landroid/view/View;II)Z
+    invoke-interface {p0, p1, p2, p3, p4}, Landroidx/core/view/NestedScrollingParent2;->onStartNestedScroll(Landroid/view/View;Landroid/view/View;II)Z
 
     move-result p0
 
@@ -904,14 +904,14 @@
 
     .line 10
     :cond_3
-    instance-of p4, p0, Lmiui/core/view/NestedScrollingParent;
+    instance-of p4, p0, Landroidx/core/view/NestedScrollingParent;
 
     if-eqz p4, :cond_4
 
     .line 11
-    check-cast p0, Lmiui/core/view/NestedScrollingParent;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent;
 
-    invoke-interface {p0, p1, p2, p3}, Lmiui/core/view/NestedScrollingParent;->onStartNestedScroll(Landroid/view/View;Landroid/view/View;I)Z
+    invoke-interface {p0, p1, p2, p3}, Landroidx/core/view/NestedScrollingParent;->onStartNestedScroll(Landroid/view/View;Landroid/view/View;I)Z
 
     move-result p0
 
@@ -939,14 +939,14 @@
     .locals 1
 
     .line 1
-    instance-of v0, p0, Lmiui/core/view/NestedScrollingParent2;
+    instance-of v0, p0, Landroidx/core/view/NestedScrollingParent2;
 
     if-eqz v0, :cond_0
 
     .line 2
-    check-cast p0, Lmiui/core/view/NestedScrollingParent2;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent2;
 
-    invoke-interface {p0, p1, p2}, Lmiui/core/view/NestedScrollingParent2;->onStopNestedScroll(Landroid/view/View;I)V
+    invoke-interface {p0, p1, p2}, Landroidx/core/view/NestedScrollingParent2;->onStopNestedScroll(Landroid/view/View;I)V
 
     goto :goto_0
 
@@ -1024,14 +1024,14 @@
 
     .line 10
     :cond_3
-    instance-of p2, p0, Lmiui/core/view/NestedScrollingParent;
+    instance-of p2, p0, Landroidx/core/view/NestedScrollingParent;
 
     if-eqz p2, :cond_4
 
     .line 11
-    check-cast p0, Lmiui/core/view/NestedScrollingParent;
+    check-cast p0, Landroidx/core/view/NestedScrollingParent;
 
-    invoke-interface {p0, p1}, Lmiui/core/view/NestedScrollingParent;->onStopNestedScroll(Landroid/view/View;)V
+    invoke-interface {p0, p1}, Landroidx/core/view/NestedScrollingParent;->onStopNestedScroll(Landroid/view/View;)V
 
     :cond_4
     :goto_0

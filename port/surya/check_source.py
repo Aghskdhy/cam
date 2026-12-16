@@ -40,6 +40,25 @@ def main() -> None:
     if leica_asset.read_bytes() != stock_asset.read_bytes():
         fail("surya Ambilight parameters differ from the checked-in stock reference")
 
+    # These wrappers must not resolve MIUI framework classes on a LineageOS runtime.
+    compat_files = [
+        LEICA / "smali_classes3/d/n/i/d/d.smali",
+        LEICA / "smali_classes3/d/n/i/e/a.smali",
+        LEICA / "smali_classes3/d/n/i/e/d.smali",
+        LEICA / "smali_classes4/j/f/e/b.smali",
+        LEICA / "smali_classes4/j/j0/b.smali",
+        LEICA / "smali_classes4/miuix/view/HapticCompat.smali",
+        LEICA / "smali_classes4/miuix/appcompat/app/CrossUserPickerActivity.smali",
+    ]
+    for path in compat_files:
+        if not path.is_file():
+            fail(f"missing compatibility shim: {path.relative_to(LEICA)}")
+        text = path.read_text(encoding="utf-8")
+        if "Lmiui/" in text:
+            fail(f"MIUI framework reference remains in {path.relative_to(LEICA)}")
+    if "Landroidx/core/view/NestedScrollingParent" not in compat_files[3].read_text(encoding="utf-8"):
+        fail("nested scrolling compatibility shim does not use the bundled AndroidX interfaces")
+
     native_dir = LEICA / "lib" / "arm64-v8a"
     libs = {p.name for p in native_dir.glob("*.so")}
     if not libs:
@@ -51,6 +70,7 @@ def main() -> None:
 
     print(f"OK: package=com.android.camera, Leica={version.group(1)}, targetSdk={target.group(1)}")
     print("OK: surya Ambilight asset matches the checked-in stock reference")
+    print("OK: targeted MIUI framework links removed from optional compatibility shims")
     print(f"OK: {len(libs)} ARM64 native libraries; Leica shader manager retained, no render_engine mix-in")
 
 
