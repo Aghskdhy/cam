@@ -1,0 +1,6 @@
+id=leica5_surya
+name=Leica Camera 5.0 for POCO X3 NFC (surya)
+version=5.0.001170.0-test.1
+versionCode=500011701
+author=Aghskdhy/cam
+description=Test Magisk overlay for the Leica Camera 5.0 build on POCO X3 NFC. Built for the exact stock app path supplied at workflow dispatch. Test-signed; device validation required.

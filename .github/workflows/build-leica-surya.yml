@@ -1,0 +1,123 @@
+name: Build Leica 5.0 Magisk module (surya)
+
+on:
+  workflow_dispatch:
+    inputs:
+      module_app_path:
+        description: "Factory APK path from `adb shell pm path com.android.camera`, without leading slash (dump default: system/system/priv-app/MiuiCamera/MiuiCamera.apk)"
+        required: true
+        default: "system/system/priv-app/MiuiCamera/MiuiCamera.apk"
+        type: string
+      apktool_version:
+        description: "Apktool version"
+        required: true
+        default: "2.10.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APKTOOL_VERSION: ${{ inputs.apktool_version }}
+      MODULE_APP_PATH: ${{ inputs.module_app_path }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Check source compatibility assumptions
+        run: python3 port/surya/check_source.py
+
+      - name: Validate target path
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$MODULE_APP_PATH" in
+            system/*|system_ext/*|product/*) ;;
+            *) echo "module_app_path must start with system/, system_ext/, or product/" >&2; exit 1 ;;
+          esac
+          case "/$MODULE_APP_PATH/" in
+            *"/../"*|*"//"*) echo "Invalid path" >&2; exit 1 ;;
+          esac
+          case "$MODULE_APP_PATH" in
+            *.apk) ;;
+            *) echo "module_app_path must end in .apk" >&2; exit 1 ;;
+          esac
+          echo "Using target: /$MODULE_APP_PATH"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install zipalign and apksigner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;35.0.0"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+
+      - name: Download Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o apktool.jar \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+          java -jar apktool.jar --version
+
+      - name: Install target Android framework for Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/frameworks
+          curl -fL --retry 3 -o build/framework-res.apk \
+            "https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/5d03062e4601a05129df7b7937fa26c4eba791bc/system/system/framework/framework-res.apk"
+          unzip -t build/framework-res.apk >/dev/null
+          java -jar apktool.jar if -p build/frameworks build/framework-res.apk
+
+      - name: Rebuild, align, and sign APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          java -Xmx6g -jar apktool.jar b -f -p build/frameworks "decompiled/Leica 5.0" -o build/LeicaCamera-unsigned.apk
+          zipalign -f -p 4 build/LeicaCamera-unsigned.apk build/LeicaCamera-aligned.apk
+          keytool -genkeypair -keystore build/testkey.jks -storepass android -keypass android \
+            -alias leica-surya -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Leica Surya Test Build, OU=Local, O=Local, C=ID"
+          apksigner sign --ks build/testkey.jks --ks-key-alias leica-surya \
+            --ks-pass pass:android --key-pass pass:android \
+            --out build/LeicaCamera.apk build/LeicaCamera-aligned.apk
+          apksigner verify --verbose build/LeicaCamera.apk
+          test "$(aapt dump badging build/LeicaCamera.apk | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n1)" = "com.android.camera"
+
+      - name: Assemble Magisk module
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/leica5-surya-magisk"
+          mkdir -p "$stage/META-INF/com/google/android" "$stage/$(dirname "$MODULE_APP_PATH")"
+          cp build/LeicaCamera.apk "$stage/$MODULE_APP_PATH"
+          cp port/surya/module.prop "$stage/module.prop"
+          cp port/surya/customize.sh "$stage/customize.sh"
+          cp port/surya/update-binary "$stage/META-INF/com/google/android/update-binary"
+          printf '#MAGISK\n' > "$stage/META-INF/com/google/android/updater-script"
+          chmod 0755 "$stage/customize.sh" "$stage/META-INF/com/google/android/update-binary"
+          (cd "$stage" && zip -qr9 "$GITHUB_WORKSPACE/leica5-surya-magisk.zip" .)
+          unzip -l leica5-surya-magisk.zip
+          sha256sum leica5-surya-magisk.zip
+
+      - name: Upload test module
+        uses: actions/upload-artifact@v4
+        with:
+          name: leica5-surya-magisk
+          path: leica5-surya-magisk.zip
+          if-no-files-found: error
+          retention-days: 14
