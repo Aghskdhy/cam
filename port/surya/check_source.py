@@ -112,6 +112,14 @@ def main() -> None:
         fail("Qigsaw split manifest is missing split definitions")
     remote_splits = [split for split in splits if not split.get("builtIn") and split.get("onDemand")]
     remote_split_bytes = sum(int(split.get("size", 0)) for split in remote_splits)
+    qigsaw_code = (LEICA / "smali/com/android/camera/QigsawConfig.smali").read_text(encoding="utf-8")
+    init = re.search(r"\.method public static constructor <clinit>\(\)V(.*?)\.end method", qigsaw_code, re.DOTALL)
+    if not init:
+        fail("could not audit Qigsaw dynamic feature declarations")
+    dynamic_names = re.findall(r'const-string(?:/jumbo)?\s+\w+, "([^"]+)"', init.group(1))
+    metadata_names = [split.get("splitName") for split in splits]
+    if set(dynamic_names) != set(metadata_names) or len(dynamic_names) != len(metadata_names):
+        fail("QigsawConfig dynamic feature names differ from the split metadata")
 
     native_dir = LEICA / "lib" / "arm64-v8a"
     libs = {p.name for p in native_dir.glob("*.so")}
@@ -131,7 +139,7 @@ def main() -> None:
     print("OK: MIUI-only service/provider entry points are non-exported on this port")
     print("OK: no unresolved MIUI framework descriptors remain in the DEX source")
     print(f"AUDIT: {len(missing_xiaomi)} unresolved com/xiaomi class references in base DEX; review dynamic-feature loading")
-    print(f"AUDIT: Qigsaw declares {len(remote_splits)}/{len(splits)} remote on-demand splits (~{remote_split_bytes / (1024 * 1024):.1f} MiB)")
+    print(f"AUDIT: Qigsaw declares {len(remote_splits)}/{len(splits)} remote on-demand splits (~{remote_split_bytes / (1024 * 1024):.1f} MiB): {', '.join(dynamic_names)}")
     print(f"OK: {len(libs)} ARM64 native libraries; Leica shader manager retained, no render_engine mix-in")
 
 
