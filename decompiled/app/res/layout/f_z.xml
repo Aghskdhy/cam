@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:id="@id/vv_share" android:background="@drawable/bg_vv_share" android:visibility="gone" android:layout_width="@dimen/eqc" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <miuix.recyclerview.widget.RecyclerView android:id="@id/vv_share_recyclerview" android:layout_width="@dimen/eqb" android:layout_height="@dimen/eqa" android:layout_marginTop="@dimen/eqf" android:layout_marginBottom="@dimen/eqd" android:layout_marginStart="@dimen/eqe" android:layout_marginEnd="@dimen/eqe" />
-    <com.xiaomi.microfilm.vlog.vv.page.PageIndicatorView android:id="@id/vv_share_recyclerview_indicator" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/eqg" />
-    <TextView android:textSize="@dimen/eor" android:textColor="@color/vv_dialog_cancel_color" android:gravity="center" android:id="@id/vv_share_message" android:background="@drawable/bg_vv_dialog_button_cancel_exit" android:layout_width="@dimen/eq8" android:layout_height="@dimen/eq6" android:layout_marginBottom="@dimen/eq7" android:text="@string/gx5" />
-</LinearLayout>

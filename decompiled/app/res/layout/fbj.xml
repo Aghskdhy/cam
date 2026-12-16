@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/ded"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="@dimen/dee" android:textColor="@android:color/white" android:gravity="center" android:id="@id/common_mode_text" android:background="@drawable/bg_common_mode_edit_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/den" android:paddingVertical="@dimen/deo" />
-</FrameLayout>

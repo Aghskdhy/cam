@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<layer-list android:paddingLeft="@dimen/czq" android:paddingTop="@dimen/czr" android:paddingRight="@dimen/czq" android:paddingBottom="@dimen/czr"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/miuix_appcompat_btn_tiny_primary_bg_dark_smooth" />
-    <item android:drawable="@drawable/miuix_appcompat_btn_tiny_fg_dark" />
-</layer-list>

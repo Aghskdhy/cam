@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<layer-list
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item>
-        <miuix.appcompat.app.AlphaBlendingDrawable app:i8="0.08" app:ajb="@color/miuix_appcompat_tint_color_dark" app:ajc="@dimen/d86" />
-    </item>
-</layer-list>

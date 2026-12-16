@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layoutDirection="ltr"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <LinearLayout android:orientation="vertical" android:id="@id/rotate_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/bk1" android:paddingVertical="@dimen/bka">
-        <View android:background="@color/color_white" android:layout_width="@dimen/bke" android:layout_height="@dimen/bkd" />
-        <TextView android:textSize="@dimen/bk_" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/location_time_2_location" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/bjw" android:maxWidth="@dimen/bjv" android:maxLines="3" android:fontFamily="mipro-normal" />
-        <TextView android:textSize="@dimen/bkc" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/location_time_2_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/bjx" android:maxWidth="@dimen/bkb" android:maxLines="1" android:fontFamily="mipro-normal" />
-    </LinearLayout>
-</LinearLayout>

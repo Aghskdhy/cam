@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.android.camera2.compat.theme.custom.cv.tab.CapsuleLayoutCV android:focusable="false" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:b5c="@id/bottom_scene_tip_layout"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <LinearLayout android:gravity="center" android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@id/bottom_scene_tip_layout" android:background="@drawable/ic_scene_rect_border" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/e5y" android:paddingEnd="@dimen/e63">
-        <com.android.camera.ui.StrokeAdaptiveTextView android:textSize="@dimen/dcp" android:id="@id/mode_scene_tip" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginVertical="@dimen/e6_" app:a4u="false" app:b2h="@color/alpha24_black" />
-        <ImageView android:layout_gravity="center_vertical" android:id="@id/ic_scene_arrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_collapse_scene_tip_lc" android:scaleType="centerInside" android:importantForAccessibility="no" android:layout_marginStart="@dimen/e69" />
-    </LinearLayout>
-</com.android.camera2.compat.theme.custom.cv.tab.CapsuleLayoutCV>

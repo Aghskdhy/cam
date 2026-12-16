@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="@dimen/bmr" android:layout_height="@dimen/dye"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <FrameLayout android:id="@id/beauty_icon_area" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/bmp" app:abc="parent" app:abw="parent" app:ac0="parent">
-        <com.xiaomi.camera.features.beauty.ui.multi.view.BeautyProgressView android:layout_gravity="center" android:id="@id/beauty_item_progress" android:layout_width="@dimen/bmq" android:layout_height="@dimen/bmq" />
-        <com.android.camera.ui.ColorImageView android:layout_gravity="center" android:id="@id/beauty_item_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="centerInside" />
-    </FrameLayout>
-    <com.android.camera.ui.AdaptiveTextView android:textSize="@dimen/dys" android:textColor="@color/white" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/beauty_item_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dz_" android:maxLines="1" android:singleLine="true" android:shadowColor="@color/alpha24_black" android:shadowRadius="@dimen/dz8" android:fallbackLineSpacing="true" app:abc="parent" app:abw="parent" app:abz="@id/beauty_icon_area" />
-</androidx.constraintlayout.widget.ConstraintLayout>

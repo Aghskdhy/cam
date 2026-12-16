@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.xiaomi.camera.ui.widget.TopHintSlideSwitchButton android:layout_width="wrap_content" android:layout_height="@dimen/e_o" android:layout_marginTop="@dimen/bit" app:q6="@dimen/e_l" app:q7="@dimen/e_m" app:q9="@dimen/e6q" app:a9w="true" app:b89="@dimen/e_q"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="bottom|center" android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/manually_item_layout" android:layout_width="@dimen/dpv" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.xiaomi.camera.ui.widget.StrokeTextView android:textSize="@dimen/ctk" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/pic_style_key" android:layout_width="fill_parent" android:layout_height="wrap_content" android:importantForAccessibility="no" android:textDirection="ltr" app:b2i="@dimen/br1" />
-    <com.xiaomi.camera.ui.widget.StrokeTextView android:textSize="@dimen/ctl" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/pic_style_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" android:textDirection="ltr" app:b2i="@dimen/br1" />
-</LinearLayout>

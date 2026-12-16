@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/update_icon_iv" android:layout_width="@dimen/eje" android:layout_height="@dimen/eje" app:abw="parent" app:ac0="parent" />
-    <TextView android:textSize="@dimen/ejh" android:id="@id/update_title_tv" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/i9h" android:layout_marginStart="@dimen/eji" android:layout_marginEnd="@dimen/ejg" app:abc="parent" app:abw="parent" app:ac0="parent" />
-    <TextView android:textSize="@dimen/ejf" android:textColor="@color/black_40_transparent_with_dark_mode" android:id="@id/update_size_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/ejd" app:ab7="@id/update_icon_iv" app:abv="@id/update_icon_iv" app:abz="@id/update_title_tv" />
-</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:id="@id/camera_picker_new_layout" android:focusable="false" android:layout_width="@dimen/bpz" android:layout_height="@dimen/bpz" android:layout_marginEnd="@dimen/bpx"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <com.airbnb.lottie.LottieAnimationView android:focusable="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_vector_picker" android:scaleType="centerInside" />
-</FrameLayout>

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layoutDirection="ltr"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <LinearLayout android:orientation="horizontal" android:id="@id/rotate_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/cm_" android:paddingVertical="@dimen/bka">
-        <ImageView android:id="@id/location_icon" android:background="@drawable/ic_wr_location_icon" android:layout_width="@dimen/bjy" android:layout_height="@dimen/bjz" android:layout_marginTop="@dimen/bjp" />
-        <TextView android:textSize="@dimen/bk5" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/location_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/bk3" android:maxWidth="@dimen/bk4" android:maxLines="3" android:fontFamily="mipro-normal" android:layout_marginStart="@dimen/bk2" />
-    </LinearLayout>
-</LinearLayout>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<shape
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="@dimen/dch" />
-    <solid android:color="@color/mode_select_popup_bar_color" />
-    <size android:height="@dimen/dci" android:width="@dimen/dcj" />
-</shape>

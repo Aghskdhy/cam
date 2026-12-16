@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="@integer/ezf" android:layout_width="wrap_content" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <include layout="@layout/fiq" />
-    <LinearLayout android:orientation="vertical" android:id="@id/mtrl_calendar_main_pane" android:layout_width="wrap_content" android:layout_height="fill_parent">
-        <androidx.fragment.app.FragmentContainerView android:id="@id/mtrl_calendar_frame" android:paddingLeft="@dimen/dh1" android:paddingRight="@dimen/dh1" android:paddingBottom="@dimen/dh0" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" android:paddingStart="@dimen/dh1" android:paddingEnd="@dimen/dh1" />
-        <include android:layout_width="fill_parent" android:layout_height="@dimen/dgy" layout="@layout/fin" />
-    </LinearLayout>
-</LinearLayout>

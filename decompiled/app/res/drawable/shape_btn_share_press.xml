@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<shape
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="@dimen/cze" />
-    <size android:height="@dimen/czh" />
-    <solid android:color="@color/miuix_custom_btn_bg_black_color" />
-    <padding android:left="@dimen/czf" android:right="@dimen/czf" />
-</shape>

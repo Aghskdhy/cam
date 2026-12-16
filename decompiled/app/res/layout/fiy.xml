@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.android.camera.customization.BGTintTextView android:textSize="@dimen/bip" android:textColor="#d9000000" android:gravity="center" android:id="@id/permanent_top_tip_text" android:background="@drawable/toast_top_tip_bg" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/bij" android:paddingStart="@dimen/bin" android:paddingEnd="@dimen/bil" android:layout_marginStart="@dimen/bii" android:layout_marginEnd="@dimen/bih"
-  xmlns:android="http://schemas.android.com/apk/res/android" />

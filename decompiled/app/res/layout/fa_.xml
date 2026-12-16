@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@android:id/widget_frame" android:background="@drawable/bg_widget_camera_lens" android:padding="@dimen/eu_" android:layout_width="fill_parent" android:layout_height="fill_parent" android:contentDescription="@string/ic8"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/camera_red_video_widget_icon_1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="5.5dip" android:layout_weight="1.0" android:contentDescription="@string/g6z" />
-    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="5.5dip" android:layout_weight="1.0">
-        <ImageView android:id="@id/camera_red_video_widget_icon_2" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/gam" android:layout_marginEnd="@dimen/eu9" />
-        <ImageView android:id="@id/camera_red_video_widget_icon_3" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/gap" android:layout_marginStart="@dimen/eu9" />
-    </LinearLayout>
-</LinearLayout>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:id="@id/waveformRoot" android:background="@drawable/bg_waveform_container" android:layout_width="@dimen/ete" android:layout_height="@dimen/etc"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextureView android:id="@id/waveformTextureView" android:layout_width="fill_parent" android:layout_height="fill_parent" />
-</FrameLayout>

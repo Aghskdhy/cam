@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/mode_item" android:layout_width="fill_parent" android:layout_height="@dimen/deu"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <FrameLayout android:id="@id/mode_icon_bg" android:background="@drawable/bg_more_mode_item_icon" android:layout_width="@dimen/dew" android:layout_height="@dimen/dew" android:layout_marginTop="@dimen/dev">
-        <ImageView android:layout_gravity="center" android:id="@id/mode_icon" android:layout_width="@dimen/dey" android:layout_height="@dimen/dey" android:scaleType="centerInside" android:contentDescription="@null" />
-    </FrameLayout>
-    <TextView android:textSize="@dimen/df0" android:textColor="@color/color_BFFFFFFF" android:gravity="center" android:id="@id/mode_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dez" android:maxLines="3" android:breakStrategy="balanced" />
-</LinearLayout>

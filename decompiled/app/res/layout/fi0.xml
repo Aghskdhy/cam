@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/mode_item" android:layout_width="fill_parent" android:layout_height="@dimen/dbx"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:layout_gravity="center_horizontal" android:id="@id/mode_icon" android:layout_width="@dimen/dey" android:layout_height="@dimen/dey" android:contentDescription="@null" android:layout_marginVertical="@dimen/dex" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
-        <com.android.camera.ui.AdaptiveMarqueeTextView android:textSize="@dimen/df0" android:textColor="@color/mm_mode_item_name_color" android:gravity="center_horizontal" android:layout_gravity="bottom|center" android:id="@id/mode_name" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/dez" android:maxLines="3" android:lineSpacingMultiplier="1.3" android:importantForAccessibility="no" android:elegantTextHeight="true" android:breakStrategy="balanced" android:fallbackLineSpacing="true" android:lineBreakWordStyle="phrase" app:ab7="parent" app:abc="parent" app:abw="parent" app:ac0="parent" app:agn="1.1" />
-        <com.airbnb.lottie.LottieAnimationView android:id="@id/mode_download_icon" android:layout_width="@dimen/det" android:layout_height="@dimen/det" android:scaleType="centerInside" app:ab7="@id/mode_name" app:abc="parent" app:abv="@id/mode_name" app:ac0="@id/mode_name" app:ac1="0.3" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</LinearLayout>

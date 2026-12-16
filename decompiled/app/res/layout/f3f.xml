@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="@dimen/brp"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
-        <TextView android:textSize="@dimen/brq" android:textColor="@color/white_alpha_80" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/brp" android:text="@string/idv" android:layout_marginStart="@dimen/bro" android:layout_marginEnd="@dimen/bro" />
-        <EditText android:id="@id/f3i" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="@null" android:selectAllOnFocus="true" android:inputType="text" android:imeOptions="actionDone" android:textAlignment="viewStart" android:layout_marginStart="@dimen/bro" android:layout_marginEnd="@dimen/bro" android:autofillHints="" />
-    </LinearLayout>
-</ScrollView>

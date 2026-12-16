@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:id="@id/manually_item_layout" android:layout_width="@dimen/ct_" android:layout_height="@dimen/ct_"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:layout_gravity="center|top" android:id="@id/pic_style_key" android:layout_width="24.0dip" android:layout_height="24.0dip" android:layout_marginTop="@dimen/dqv" android:importantForAccessibility="no" android:textDirection="locale" />
-    <com.android.camera.ui.StrokeAdaptiveTextView android:textSize="@dimen/dr1" android:textColor="@color/white" android:layout_gravity="bottom|center" android:id="@id/pic_style_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dqv" android:importantForAccessibility="no" android:textDirection="ltr" app:b2i="@dimen/br1" />
-</FrameLayout>

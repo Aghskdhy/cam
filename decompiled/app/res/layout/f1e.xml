@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:focusable="false" android:layout_width="@dimen/bhq" android:layout_height="@dimen/bhm" android:layout_marginEnd="@dimen/bhl"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.android.camera.ui.NormalRoundView android:layout_gravity="center" android:focusable="false" android:layout_width="@dimen/bhk" android:layout_height="@dimen/bhj" app:asx="@dimen/bhn">
-        <ImageView android:id="@id/ai_pose_guide_item_image" android:focusable="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="centerCrop" android:contentDescription="@null" />
-        <TextView android:textSize="14.0sp" android:textColor="@color/white" android:layout_gravity="start|bottom|center" android:id="@id/ai_pose_guide_item_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/bgf" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="@dimen/bgf" />
-    </com.android.camera.ui.NormalRoundView>
-    <ImageView android:id="@id/ai_pose_guide_item_selected_indicator" android:background="@drawable/bg_ai_pose_guide_item_selected" android:focusable="false" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:contentDescription="@null" />
-</FrameLayout>

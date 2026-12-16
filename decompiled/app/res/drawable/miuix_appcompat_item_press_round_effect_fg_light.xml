@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<inset android:insetLeft="@dimen/d9z" android:insetRight="@dimen/d9z"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <miuix.appcompat.app.AlphaBlendingDrawable app:a7t="0.04" app:ajb="@color/miuix_appcompat_tint_color_light" app:ajc="@dimen/d8o" app:amb="0.0" app:arh="0.1" />
-</inset>

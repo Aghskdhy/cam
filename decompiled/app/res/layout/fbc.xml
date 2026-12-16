@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/d15" android:layout_marginStart="@dimen/d0y" android:layout_marginEnd="@dimen/d0y"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/image_container" android:layout_width="fill_parent" android:layout_height="wrap_content">
-        <com.google.android.material.imageview.ShapeableImageView android:id="@id/iv_image" android:layout_width="0.0dip" android:layout_height="0.0dip" android:scaleType="centerCrop" android:contentDescription="@null" app:abb="2:1" app:abc="parent" app:abw="parent" app:ac0="parent" app:aw_="@style/ioi" app:b2h="@color/image_border" app:b2i="1.0dip" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</LinearLayout>

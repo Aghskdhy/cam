@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<shape
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="@dimen/ckp" />
-    <size android:height="@dimen/czh" />
-    <solid android:color="@color/top_menu_laptop_background" />
-    <padding android:left="@dimen/czf" android:right="@dimen/czf" />
-</shape>
