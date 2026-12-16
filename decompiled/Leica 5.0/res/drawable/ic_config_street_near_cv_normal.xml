@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="@dimen/slide_switch_button_item_image_size_street_cv" android:width="@dimen/slide_switch_button_item_image_size_street_cv" android:viewportWidth="90.0" android:viewportHeight="90.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#ff000000" android:pathData="M42.485,50.169C42.485,49.617 42.932,49.169 43.485,49.169H45.485C46.037,49.169 46.485,49.617 46.485,50.169V65.169C46.485,65.722 46.037,66.169 45.485,66.169H43.485C42.932,66.169 42.485,65.722 42.485,65.169V50.169Z" />
+    <path android:fillColor="#ff000000" android:pathData="M55.46,51.52L46.336,29.242C45.658,27.586 43.313,27.586 42.634,29.242L33.51,51.52C36.797,53.213 40.525,54.169 44.485,54.169C48.446,54.169 52.174,53.213 55.46,51.52ZM59.117,54.047C54.859,56.662 49.848,58.169 44.485,58.169C39.122,58.169 34.112,56.662 29.854,54.047C29.055,53.557 28.765,52.553 29.12,51.685L38.933,27.726C40.967,22.758 48.003,22.758 50.037,27.726L59.85,51.685C60.206,52.553 59.915,53.557 59.117,54.047Z" android:fillType="evenOdd" />
+</vector>
