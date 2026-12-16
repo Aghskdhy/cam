@@ -106,12 +106,14 @@ jobs:
       - name: Package KernelSU module
         run: |
           set -euo pipefail
-          mkdir -p "$MODULE_SRC/system/priv-app/MiuiCamera"
-          cp "$SIGNED_APK" "$MODULE_SRC/system/priv-app/MiuiCamera/MiuiCamera.apk"
+          echo "::notice::df: $(df -h . | tail -1 | awk '{print $4}') free; zip=$(command -v zip || echo MISSING)"
+          echo "::notice::signed: $(stat -c%s "$SIGNED_APK" 2>&1); module dir: $(ls -d "$MODULE_SRC" 2>&1)"
+          mkdir -p "$MODULE_SRC/system/priv-app/MiuiCamera" || { echo "::error::mkdir failed"; exit 1; }
+          cp "$SIGNED_APK" "$MODULE_SRC/system/priv-app/MiuiCamera/MiuiCamera.apk" || { echo "::error::cp failed rc=$?"; exit 1; }
           cd "$MODULE_SRC"
-          zip -r9 "../$MODULE_ZIP" . -x ".*"
+          zip -r9 "../$MODULE_ZIP" . -x ".*" 2>&1 | tee /tmp/zip.log || { echo "::error::zip failed rc=$?"; tail -40 /tmp/zip.log | sed 's/^/::error::/'; exit 1; }
           cd ..
-          sha256sum "$SIGNED_APK" "$MODULE_ZIP"
+          sha256sum "$SIGNED_APK" "$MODULE_ZIP" || { echo "::error::sha256sum failed"; exit 1; }
 
       - name: Summary
         run: |
