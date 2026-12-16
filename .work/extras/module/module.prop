@@ -1,0 +1,6 @@
+id=miuicamera_leica67_surya
+name=MiuiCamera Leica 6.7 (surya)
+version=v1.0
+versionCode=1
+author=Arena Agent
+description=Leica MiuiCamera 6.7.000500.0 (com.android.camera) for POCO X3 NFC on LineageOS 22.2 (Android 15). Installs as /system/priv-app/MiuiCamera with JNI libs in /system/lib64/MiuiCamera. Requires KernelSU with Magic Mount.

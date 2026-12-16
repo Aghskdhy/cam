@@ -382,6 +382,11 @@
         <uses-native-library android:name="libneuron_adapter_mgvi.so" android:required="false"/>
         <uses-native-library android:name="libneuron_adapter.so" android:required="false"/>
         <uses-native-library android:name="libneuronusdk_adapter.mtk.so" android:required="false"/>
+        <uses-native-library android:name="libVDClearShot.so" android:required="false"/>
+        <uses-native-library android:name="libVDSuperPhotoAPI.so" android:required="false"/>
+        <uses-native-library android:name="libVDDualCameraClearShot.so" android:required="false"/>
+        <uses-native-library android:name="libmialgoengine.so" android:required="false"/>
+        <uses-native-library android:name="libSuperSensor.so" android:required="false"/>
         <uses-library android:name="miui-cameraopt" android:required="false"/>
         <property android:name="android.view.PROPERTY_MIUI_SMOOTH_CORNER_ENABLED" android:value="true"/>
         <meta-data android:name="miuiWidgetVersion" android:value="7"/>

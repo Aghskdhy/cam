@@ -1,0 +1,81 @@
+name: Build MiuiCamera module
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build APK with apktool
+        run: |
+          curl -fsSL -o apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar
+          java -Xmx3g -jar apktool.jar b "decompiled/Leica 6.7" -o unsigned.apk
+
+      - name: 16 KB page-align and sign
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          echo "Using build-tools: $BT"
+          "$BT/zipalign" -f -P 16 -v 4 unsigned.apk aligned.apk
+          "$BT/zipalign" -c -P 16 -v 4 aligned.apk
+          base64 -d .work/extras/debug.jks.b64 > debug.jks
+          "$BT/apksigner" sign \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --min-sdk-version 29 \
+            --ks debug.jks \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --ks-key-alias androiddebugkey \
+            aligned.apk
+          mv aligned.apk leica67_surya_signed.apk
+          "$BT/apksigner" verify --verbose --print-certs leica67_surya_signed.apk
+          rm -f *.idsig
+
+      - name: Assemble KernelSU module
+        run: |
+          mkdir -p .work/extras/module/system/priv-app/MiuiCamera out
+          cp leica67_surya_signed.apk .work/extras/module/system/priv-app/MiuiCamera/MiuiCamera.apk
+          (cd .work/extras/module && zip -r9 "$GITHUB_WORKSPACE/out/miuicamera_leica67_surya_v1.zip" .)
+
+      - name: Checksums
+        run: |
+          sha256sum leica67_surya_signed.apk out/miuicamera_leica67_surya_v1.zip | tee checksums.txt
+          {
+            echo "## MiuiCamera Leica 6.7 (surya)"
+            echo '```'
+            cat checksums.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: miuicamera-leica67-surya
+          path: |
+            leica67_surya_signed.apk
+            out/miuicamera_leica67_surya_v1.zip
+            checksums.txt
+
+      - name: Publish to mirror release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload mirror \
+            leica67_surya_signed.apk \
+            out/miuicamera_leica67_surya_v1.zip \
+            --clobber

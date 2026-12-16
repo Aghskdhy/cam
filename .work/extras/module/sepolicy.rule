@@ -1,0 +1,21 @@
+# KernelSU sepolicy rules (raw form; unknown types are skipped with a warning).
+# Camera app <-> camera HAL
+allow priv_app hal_camera_default binder { call transfer }
+allow hal_camera_default priv_app binder { call transfer }
+allow priv_app hal_camera_default fd use
+allow hal_camera_default priv_app fd use
+# MIUI post-processing HAL (present on some MIUI vendor builds)
+allow priv_app vendor_hal_camerapostproc_xiaomi_hwservice hwservice_manager find
+allow priv_app vendor_hal_camerapostproc_xiaomi binder { call transfer }
+allow vendor_hal_camerapostproc_xiaomi priv_app binder { call transfer }
+# Property reads used by the MIUI camera
+allow priv_app vendor_camera_prop file { read open getattr map }
+allow priv_app vendor_displayfeature_prop file { read open getattr map }
+allow priv_app debug_prop file { read open getattr map }
+# /proc/pressure/* (MIUI performance logic)
+allow priv_app proc_pressure_mem file { getattr open read map }
+allow priv_app proc_pressure_cpu file { getattr open read map }
+allow priv_app proc_pressure_io file { getattr open read map }
+# LineageOS does not relabel MIUI camera vendor libs (they stay plain vendor_file);
+# the JNI layer dlopens /vendor/lib64/libmialgoengine.so, libVDClearShot.so, ...
+allow priv_app vendor_file file { getattr open read map execute }
