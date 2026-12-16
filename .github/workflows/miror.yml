@@ -1,0 +1,106 @@
+name: APK Mirror to Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link APKMirror (halaman download/?key=...) atau link langsung ke file"
+        required: true
+      tag:
+        description: "Tag release tujuan (dibuat otomatis kalau belum ada)"
+        required: false
+        default: "mirror"
+      asset_name:
+        description: "Nama file di release tanpa ekstensi (kosong = otomatis)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      URL: ${{ inputs.url }}
+      TAG: ${{ inputs.tag }}
+      ASSET_NAME: ${{ inputs.asset_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download file
+        run: |
+          mkdir -p work
+          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+
+          echo ">> Coba download langsung"
+          curl -sL --retry 3 -A "$UA" -e "https://www.apkmirror.com/" \
+            -c work/cj -b work/cj -o work/file.bin "$URL" || true
+
+          if head -c 1024 work/file.bin | grep -qi "<html"; then
+            echo ">> Dapat halaman HTML, coba cari link download di dalamnya"
+            mv work/file.bin work/page.html
+
+            if grep -qiE "just a moment|cf-chl|challenge-platform" work/page.html; then
+              echo "::error::Diblokir Cloudflare (halaman tantangan). Download manual di HP, upload ke Releases, atau pakai link langsung dari sumber lain."
+              exit 1
+            fi
+
+            LINK="$(grep -oE 'href="[^"]*download\.php\?[^"]*"' work/page.html | head -n1 \
+              | sed -E 's/^href="//; s/"$//; s/&#038;/\&/g; s/&amp;/\&/g')"
+            if [ -z "$LINK" ]; then
+              echo "::error::Link file nggak ketemu di halaman. Key mungkin sudah kedaluwarsa, ambil link baru."
+              exit 1
+            fi
+            case "$LINK" in /*) LINK="https://www.apkmirror.com$LINK" ;; esac
+            echo ">> Link ketemu: ${LINK%%\?*}"
+
+            curl -fL --retry 3 -A "$UA" -e "$URL" -b work/cj -o work/file.bin "$LINK"
+            if head -c 1024 work/file.bin | grep -qi "<html"; then
+              echo "::error::Masih HTML setelah ikut link. Kemungkinan diblokir atau key kedaluwarsa."
+              exit 1
+            fi
+          fi
+
+          ls -lh work/file.bin
+
+      - name: Validasi dan tentukan ekstensi
+        run: |
+          unzip -l work/file.bin > work/list.txt 2>/dev/null || { echo "::error::Bukan file zip/APK yang valid"; exit 1; }
+          if grep -q " AndroidManifest.xml$" work/list.txt; then EXT="apk"
+          elif grep -q " info.json$" work/list.txt; then EXT="apkm"
+          elif grep -q " manifest.json$" work/list.txt; then EXT="xapk"
+          else EXT="apks"; fi
+
+          if [ -n "$ASSET_NAME" ]; then
+            NAME="$ASSET_NAME"
+          else
+            B="$(basename "${URL%%\?*}")"
+            case "$B" in ""|download|download.php) B="app" ;; esac
+            NAME="${B%.*}"
+            case "$NAME" in ""|download) NAME="app" ;; esac
+          fi
+
+          FINAL="${NAME}.${EXT}"
+          mv work/file.bin "work/$FINAL"
+          SHA="$(sha256sum "work/$FINAL" | cut -d' ' -f1)"
+          SIZE="$(du -h "work/$FINAL" | cut -f1)"
+          echo "FINAL=$FINAL" >> "$GITHUB_ENV"
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
+          echo "Tipe: $EXT | Ukuran: $SIZE | SHA256: $SHA"
+
+      - name: Buat release (kalau belum ada) dan upload
+        run: |
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "$TAG" --notes "Mirror APK. Diupload otomatis oleh workflow."
+          fi
+          gh release upload "$TAG" "work/$FINAL" --repo "$GITHUB_REPOSITORY" --clobber
+
+          LINK="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FINAL"
+          {
+            echo "### Mirror selesai"
+            echo "- File: \`$FINAL\`"
+            echo "- SHA256: \`$SHA\`"
+            echo "- Link: $LINK"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Selesai -> $LINK"
