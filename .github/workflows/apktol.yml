@@ -1,0 +1,190 @@
+name: Apktool Decompile
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag release repo ini yang berisi APK (prioritas 1, kosongkan kalau tidak dipakai)"
+        required: false
+        default: ""
+      asset_name:
+        description: "Nama asset di release (contoh: camera.apkm). Kosong = ambil asset apk/apkm/xapk/apks pertama"
+        required: false
+        default: ""
+      apk_url:
+        description: "URL langsung ke file (prioritas 2)"
+        required: false
+        default: ""
+      apk_path:
+        description: "Path file di dalam repo (prioritas 3)"
+        required: false
+        default: "apk/app.apk"
+      output_name:
+        description: "Nama folder output (kosong = otomatis)"
+        required: false
+        default: ""
+      decompile_splits:
+        description: "Kalau bundle (apkm/xapk/apks): decompile semua split juga? (default hanya base.apk)"
+        type: boolean
+        required: false
+        default: false
+      no_src:
+        description: "Skip decompile smali (-s)"
+        type: boolean
+        required: false
+        default: false
+      apktool_version:
+        description: "Versi apktool"
+        required: false
+        default: "2.10.0"
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      ASSET_NAME: ${{ inputs.asset_name }}
+      APK_URL: ${{ inputs.apk_url }}
+      APK_PATH: ${{ inputs.apk_path }}
+      OUTPUT_NAME: ${{ inputs.output_name }}
+      SPLITS: ${{ inputs.decompile_splits }}
+      NO_SRC: ${{ inputs.no_src }}
+      APKTOOL_VERSION: ${{ inputs.apktool_version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download apktool
+        run: |
+          curl -fL --retry 3 -o apktool.jar \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+          java -jar apktool.jar --version
+
+      - name: Ambil file input
+        run: |
+          mkdir -p work
+          SRC=""
+          NAME="$OUTPUT_NAME"
+
+          if [ -n "$RELEASE_TAG" ]; then
+            echo ">> Ambil dari release $RELEASE_TAG"
+            if [ -n "$ASSET_NAME" ]; then
+              gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET_NAME" --dir work --clobber
+              SRC="work/$ASSET_NAME"
+            else
+              for ext in apk apkm xapk apks; do
+                gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "*.$ext" --dir work --clobber 2>/dev/null || true
+              done
+              SRC="$(ls work/*.apk work/*.apkm work/*.xapk work/*.apks 2>/dev/null | head -n1)"
+            fi
+          elif [ -n "$APK_URL" ]; then
+            echo ">> Download dari URL"
+            curl -fL --retry 3 \
+              -A "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36" \
+              -e "https://www.apkmirror.com/" \
+              -o work/input.bin "$APK_URL"
+            if head -c 512 work/input.bin | grep -qi "<html"; then
+              echo "::error::Yang terdownload halaman HTML, bukan APK. Upload ke GitHub Releases lalu pakai release_tag atau link asset-nya."
+              exit 1
+            fi
+            SRC="work/input.bin"
+            if [ -z "$NAME" ]; then
+              B="$(basename "${APK_URL%%\?*}")"
+              B="${B%.*}"
+              case "$B" in ""|download|input) B="app" ;; esac
+              NAME="$B"
+            fi
+          else
+            echo ">> Pakai file repo: $APK_PATH"
+            SRC="$APK_PATH"
+          fi
+
+          test -n "$SRC" && test -f "$SRC" || { echo "::error::File input tidak ketemu"; exit 1; }
+          if [ -z "$NAME" ]; then
+            B="$(basename "$SRC")"; NAME="${B%.*}"
+          fi
+
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          ls -lh "$SRC"
+
+      - name: Deteksi tipe (APK / bundle) dan siapkan daftar APK
+        run: |
+          rm -rf work/bundle && mkdir -p work/bundle
+          if unzip -l "$SRC" | grep -q " AndroidManifest.xml$"; then
+            echo "Tipe: APK biasa"
+            cp "$SRC" work/bundle/base.apk
+            echo "BUNDLE=false" >> "$GITHUB_ENV"
+          else
+            echo "Tipe: bundle (apkm/xapk/apks)"
+            unzip -q -o "$SRC" -d work/bundle
+            echo "BUNDLE=true" >> "$GITHUB_ENV"
+          fi
+          echo "Isi APK yang ditemukan:"
+          find work/bundle -name "*.apk" | sort
+
+      - name: Decompile
+        run: |
+          OUT="decompiled/$NAME"
+          rm -rf "$OUT" && mkdir -p "$OUT"
+          FLAGS="-f"
+          if [ "$NO_SRC" = "true" ]; then FLAGS="$FLAGS -s"; fi
+
+          if [ "$BUNDLE" = "false" ]; then
+            java -jar apktool.jar d $FLAGS work/bundle/base.apk -o "$OUT"
+          else
+            BASE="$(find work/bundle -maxdepth 2 -name 'base.apk' | head -n1)"
+            if [ -z "$BASE" ]; then
+              BASE="$(find work/bundle -name '*.apk' -printf '%s %p\n' | sort -nr | head -n1 | cut -d' ' -f2-)"
+              echo "base.apk tidak ada, pakai APK terbesar: $BASE"
+            fi
+            java -jar apktool.jar d $FLAGS "$BASE" -o "$OUT/base"
+
+            if [ "$SPLITS" = "true" ]; then
+              find work/bundle -name '*.apk' ! -path "$BASE" | while read -r f; do
+                n="$(basename "$f" .apk)"
+                java -jar apktool.jar d $FLAGS "$f" -o "$OUT/$n" || echo "Gagal decompile $n, lanjut"
+              done
+            fi
+            # simpan metadata bundle kalau ada
+            for m in info.json manifest.json icon.png; do
+              [ -f "work/bundle/$m" ] && cp "work/bundle/$m" "$OUT/" || true
+            done
+          fi
+          du -sh "$OUT"
+
+      - name: Upload artifact (cadangan)
+        uses: actions/upload-artifact@v4
+        with:
+          name: decompiled-${{ env.NAME }}
+          path: decompiled/${{ env.NAME }}
+
+      - name: Commit & push hasil decompile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # file > 95MB ditolak GitHub, jadi dilewati (tetap ada di artifact)
+          find decompiled -type f -size +95M | while read -r big; do
+            echo "::warning::Dilewati (terlalu besar buat git): $big"
+            echo "/$big" >> .git/info/exclude
+          done
+
+          git add decompiled/
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+          else
+            git commit -m "decompile: $NAME (apktool $APKTOOL_VERSION)"
+            git pull --rebase origin "${{ github.ref_name }}" || true
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
