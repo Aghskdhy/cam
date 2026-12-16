@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static checks for the checked-in Leica 5.0 / surya source tree."""
 from pathlib import Path
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -67,6 +68,33 @@ def main() -> None:
     if "Landroidx/core/view/NestedScrollingParent" not in compat_files[3].read_text(encoding="utf-8"):
         fail("nested scrolling compatibility shim does not use the bundled AndroidX interfaces")
 
+    # Check unresolved MIUI framework descriptors across all DEX smali, not just the shims.
+    declared_classes: set[str] = set()
+    smali_files = list(LEICA.glob("smali*/**/*.smali"))
+    for path in smali_files:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        declared_classes.update(re.findall(r"^\.class\s+[^\n]*?L([^;]+);", text, re.MULTILINE))
+    missing_miui: set[str] = set()
+    missing_xiaomi: set[str] = set()
+    for path in smali_files:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for descriptor in re.findall(r"Lmiui/[A-Za-z0-9_$/]+;", text):
+            if descriptor[1:-1] not in declared_classes:
+                missing_miui.add(descriptor)
+        for descriptor in re.findall(r"Lcom/xiaomi/[A-Za-z0-9_$/]+;", text):
+            if descriptor[1:-1] not in declared_classes:
+                missing_xiaomi.add(descriptor)
+    if missing_miui:
+        fail("unresolved MIUI framework classes remain: " + ", ".join(sorted(missing_miui)))
+
+    qigsaw_path = LEICA / "assets/qigsaw_5.0.0.0_2.0.json"
+    qigsaw = json.loads(qigsaw_path.read_text(encoding="utf-8"))
+    splits = qigsaw.get("splits", [])
+    if not splits:
+        fail("Qigsaw split manifest is missing split definitions")
+    remote_splits = [split for split in splits if not split.get("builtIn") and split.get("onDemand")]
+    remote_split_bytes = sum(int(split.get("size", 0)) for split in remote_splits)
+
     native_dir = LEICA / "lib" / "arm64-v8a"
     libs = {p.name for p in native_dir.glob("*.so")}
     if not libs:
@@ -79,7 +107,9 @@ def main() -> None:
     print(f"OK: package=com.android.camera, Leica={version.group(1)}, targetSdk={target.group(1)}")
     print("OK: surya Ambilight asset matches the checked-in stock reference")
     print(f"OK: KernelSU module id={module_id.group(1)} versionCode={module_code.group(1)}")
-    print("OK: targeted MIUI framework links removed from optional compatibility shims")
+    print("OK: no unresolved MIUI framework descriptors remain in the DEX source")
+    print(f"AUDIT: {len(missing_xiaomi)} unresolved com/xiaomi class references in base DEX; review dynamic-feature loading")
+    print(f"AUDIT: Qigsaw declares {len(remote_splits)}/{len(splits)} remote on-demand splits (~{remote_split_bytes / (1024 * 1024):.1f} MiB)")
     print(f"OK: {len(libs)} ARM64 native libraries; Leica shader manager retained, no render_engine mix-in")
 
 

@@ -15,7 +15,7 @@ The workflow uploads `leica5-surya-kernelsu-next.zip` as artifact `leica5-surya-
 
 This branch adds targeted Lineage-safe fallbacks for MIUI haptics, nested scrolling, display effects, MIUI app-lock, Xiaomi preloaded-app installation, and cross-user checks. The detailed findings, risks, and test checklist are in [`AUDIT.md`](AUDIT.md).
 
-The CI workflow rebuilds with Apktool using the repository's pinned **MIUI Android 12/API 31** `framework-res.apk`; it is not the target ROM's Android 15 framework. Build success is not proof of Lineage resource compatibility or camera operation. The app still contains Xiaomi-specific permissions, components, and native algorithms; camera HAL/ISP compatibility, permission grants, exported-component behavior, boot, preview, photo/video, and all lenses remain unvalidated on-device.
+The CI workflow rebuilds with Apktool using the repository's pinned **MIUI Android 12/API 31** `framework-res.apk`; it is not the target ROM's Android 15 framework. Build success is not proof of Lineage resource compatibility or camera operation. The base DEX references 91 `com/xiaomi/...` classes not present in the base APK, and Qigsaw lists 10 remote on-demand feature splits (~583 MiB) that are not packaged here; Mimoji/Pendant and other optional modes may depend on Xiaomi split-download/install behavior. The app still contains Xiaomi-specific permissions, components, and native algorithms; camera HAL/ISP compatibility, split installation/signatures, permission grants, exported-component behavior, boot, preview, photo/video, and all lenses remain unvalidated on-device.
 
 Run the static audit checks with:
 

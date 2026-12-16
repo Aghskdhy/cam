@@ -17,14 +17,14 @@ The following optional integrations have been changed to avoid direct resolution
 
 | Area | LineageOS fallback | Cost / limitation |
 |---|---|---|
-| `HapticCompat` / `HapticFeedbackCompat` | Standard Android view haptics are retained where supported; MIUI custom feedback/providers are unsupported/no-op. | MIUI linear-motor patterns are lost. |
+| `HapticCompat` / `HapticFeedbackCompat` / linear-motor providers | Standard Android view haptics are retained where supported; MIUI custom feedback/providers are unsupported/no-op. Dormant LinearVibrator/PlatformConstants code is also stubbed, removing unresolved MIUI framework types from the base DEX. | MIUI linear-motor patterns are lost. |
 | `ViewParentCompat` | MIUI duplicate nested-scroll interfaces now route through bundled AndroidX interfaces. | Requires the corresponding AndroidX parents already bundled with this app (they are). |
 | `DisplayFeatureManagerCompat` | No-op for MIUI display-effect requests. | Xiaomi-specific screen-effect controls are unavailable. |
 | `SecurityManagerCompat` | Treats MIUI app-lock as not enabled. | There is no Xiaomi SecurityManager integration on LineageOS. |
 | `PackageInstallCompat` | Calls back with failure for Xiaomi preloaded-app installation. | Xiaomi's preloaded-data-app install flow is unavailable. |
 | `CrossUserPickerActivity` | Same-app caller is accepted; external callers are rejected without MIUI CrossUserUtils. | Xiaomi cross-user picker flow is unavailable. |
 
-A static checker verifies these edited shims contain no direct `Lmiui/...` type references and checks basic source identity/assets/native-library assumptions. It does not prove every route through the whole 32k-class APK is free of runtime-only assumptions.
+The checker now scans every DEX smali file and finds no unresolved direct `Lmiui/...` framework descriptors; it also checks source identity, module metadata, the surya asset, and native-library assumptions. Separately, it finds 91 unresolved `com/xiaomi/...` class descriptors in the base DEX. Many are concentrated in optional Mimoji/Pendant feature code; this descriptor check does not prove their split loading succeeds on LineageOS.
 
 ## High-risk blockers / unresolved compatibility
 
@@ -33,6 +33,7 @@ A static checker verifies these edited shims contain no direct `Lmiui/...` type 
 3. **Signature and privileged permissions.** The app requests privileged/signature permissions such as `WRITE_SECURE_SETTINGS`, `WRITE_MEDIA_STORAGE`, `INTERACT_ACROSS_USERS[_FULL]`, `DEVICE_POWER`, `CONTROL_DISPLAY_BRIGHTNESS`, `START_ACTIVITIES_FROM_BACKGROUND`, `INJECT_EVENTS`, and `SYSTEM_CAMERA`. The ZIP includes a partition-matched privileged-permission allowlist, but a test-signed app is not Xiaomi-signed and the ROM decides which permissions can actually be granted. The allowlist is not proof of grants. The package may fail signature checks or lose features.
 4. **Framework resource mismatch.** The APK build uses a pinned MIUI Android 12/API 31 `framework-res.apk` to satisfy Apktool, not the target LineageOS Android 15/API 35 framework. CI success proves the decompile can be rebuilt against that framework; it does not establish resource compatibility with the user's exact Lineage build. A target-ROM `framework-res.apk` is needed for a stronger build audit.
 5. **Camera HAL/ISP and proprietary libraries.** No evidence confirms Leica 5.0's Qualcomm/Xiaomi algorithm libraries, vendor interfaces, camera IDs, stream combinations, auxiliary lenses, or processing pipelines match this surya Lineage vendor image. The stock Leica APK's native libraries were kept intact, not replaced or proven compatible. Ultra-wide/macro/depth, HDR, night, portrait, slow motion, filters, and Leica-specific modes may fail independently.
+6. **Qigsaw dynamic features are not in this package.** `assets/qigsaw_5.0.0.0_2.0.json` declares 10/10 splits as non-built-in and on-demand, totaling 611,559,065 bytes (~583.2 MiB). The referenced feature APKs are fetched from Xiaomi endpoints; they are not in the base APK or this module. The base DEX has 91 missing `com/xiaomi/...` class descriptors, primarily under Mimoji/Pendant namespaces. Those features may be absent until their splits download and install. Because the base APK is test-signed, Xiaomi-signed split APKs may also fail package-signature checks; the actual split signatures and installation flow were not verified.
 
 ## Manifest and attack-surface review
 
