@@ -25,6 +25,24 @@ def main() -> None:
     if manifest.attrib.get("package") != "com.android.camera":
         fail("Leica manifest package is not com.android.camera")
 
+    restricted_components = {
+        "com.android.camera.storage.PriorityStorageBroadcastReceiver",
+        "com.android.camera.settings.CameraSettingsSearchProvider",
+        "com.xiaomi.camera.rcs.service.RemoteControlService",
+        "com.xiaomi.camera.mivi.MIVIParallelService",
+        "com.android.camera.external.mivi.MiviInfoContentProvider",
+        "com.xiaomi.camera.parallelservice.provider.ParallelProcessProvider",
+    }
+    application = manifest.find("application")
+    components = [
+        component
+        for component in application
+        if component.tag.split("}")[-1] in {"activity", "activity-alias", "service", "receiver", "provider"}
+    ]
+    for component in components:
+        name = component.get(ANDROID_NS + "name")
+        if name in restricted_components and component.get(ANDROID_NS + "exported") != "false":
+            fail(f"Lineage-disabled integration must not be exported: {name}")
     yml = (LEICA / "apktool.yml").read_text(encoding="utf-8")
     version = re.search(r"^\s*versionName:\s*(\S+)", yml, re.MULTILINE)
     target = re.search(r"^\s*targetSdkVersion:\s*(\d+)", yml, re.MULTILINE)
@@ -107,6 +125,10 @@ def main() -> None:
     print(f"OK: package=com.android.camera, Leica={version.group(1)}, targetSdk={target.group(1)}")
     print("OK: surya Ambilight asset matches the checked-in stock reference")
     print(f"OK: KernelSU module id={module_id.group(1)} versionCode={module_code.group(1)}")
+    exported = [c for c in components if c.get(ANDROID_NS + "exported") == "true"]
+    unprotected = [c for c in exported if not c.get(ANDROID_NS + "permission")]
+    print(f"AUDIT: {len(exported)} manifest components exported, {len(unprotected)} have no manifest permission")
+    print("OK: MIUI-only service/provider entry points are non-exported on this port")
     print("OK: no unresolved MIUI framework descriptors remain in the DEX source")
     print(f"AUDIT: {len(missing_xiaomi)} unresolved com/xiaomi class references in base DEX; review dynamic-feature loading")
     print(f"AUDIT: Qigsaw declares {len(remote_splits)}/{len(splits)} remote on-demand splits (~{remote_split_bytes / (1024 * 1024):.1f} MiB)")

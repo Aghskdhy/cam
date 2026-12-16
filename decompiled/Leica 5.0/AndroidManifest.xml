@@ -109,7 +109,7 @@
                 <action android:name="miui.intent.action.POPUP_UPDOWN_FAILED"/>
             </intent-filter>
         </receiver>
-        <receiver android:enabled="@bool/priority_storage" android:exported="true" android:name="com.android.camera.storage.PriorityStorageBroadcastReceiver">
+        <receiver android:enabled="@bool/priority_storage" android:exported="false" android:name="com.android.camera.storage.PriorityStorageBroadcastReceiver">
             <intent-filter>
                 <action android:name="miui.intent.action.PRIORITY_STORAGE"/>
             </intent-filter>
@@ -197,27 +197,27 @@
         <activity android:configChanges="keyboardHidden|mcc|mnc|orientation|screenSize" android:name="com.xiaomi.microfilm.vlog.vv.VVWorkspaceActivity" android:screenOrientation="behind" android:theme="@style/ThemeWorkspace"/>
         <activity android:configChanges="keyboardHidden|mcc|mnc|orientation|screenSize" android:name="com.xiaomi.microfilm.vlogpro.vp.VPWorkspaceActivity" android:screenOrientation="behind" android:theme="@style/VlogProWorkspace"/>
         <activity android:label="@string/user_notice_title" android:launchMode="singleTop" android:name="com.android.camera.WebViewActivity" android:theme="@style/ThemeCameraSettingsMiuiX"/>
-        <provider android:authorities="com.android.camera.settings.CameraSettingsSearchProvider" android:exported="true" android:grantUriPermissions="true" android:multiprocess="false" android:name="com.android.camera.settings.CameraSettingsSearchProvider">
+        <provider android:authorities="com.android.camera.settings.CameraSettingsSearchProvider" android:exported="false" android:grantUriPermissions="true" android:multiprocess="false" android:name="com.android.camera.settings.CameraSettingsSearchProvider">
             <intent-filter>
                 <action android:name="miui.intent.action.SETTINGS_SEARCH_PROVIDER"/>
             </intent-filter>
         </provider>
-        <service android:exported="true" android:name="com.xiaomi.camera.rcs.service.RemoteControlService" android:process=":remote">
+        <service android:exported="false" android:name="com.xiaomi.camera.rcs.service.RemoteControlService" android:process=":remote">
             <intent-filter>
                 <action android:name="com.xiaomi.camera.REMOTE_CONTROL_SERVICE_BIND"/>
             </intent-filter>
         </service>
         <service android:exported="false" android:name="com.xiaomi.camera.videocast.VideoCastService"/>
-        <service android:enabled="true" android:exported="true" android:name="com.xiaomi.camera.mivi.MIVIParallelService"/>
+        <service android:enabled="true" android:exported="false" android:name="com.xiaomi.camera.mivi.MIVIParallelService"/>
         <activity android:configChanges="keyboardHidden|orientation|screenSize|uiMode" android:excludeFromRecents="true" android:label="@string/video_cast_service_name" android:name="com.xiaomi.camera.videocast.DiagnoseActivity" android:showOnLockScreen="true" android:taskAffinity="com.xiaomi.camera.videocast" android:theme="@style/Theme.VideoCast.AlertActivity"/>
         <activity android:configChanges="keyboardHidden|orientation|screenSize|uiMode" android:label="@string/video_cast_service_name" android:name="com.xiaomi.camera.videocast.AuthoriseActivity" android:taskAffinity="com.xiaomi.camera.videocast" android:theme="@style/Theme.VideoCast.AlertActivity"/>
         <activity android:configChanges="keyboardHidden|orientation|screenSize|uiMode" android:label="@string/video_cast_service_name" android:name="com.xiaomi.camera.videocast.WaitingActivity" android:taskAffinity="com.xiaomi.camera.videocast" android:theme="@style/Theme.VideoCast.AlertActivity"/>
         <provider android:authorities="com.android.camera.splashProvider" android:exported="true" android:name="com.android.camera.provider.SplashProvider" android:permission="com.android.camera.permission.SPLASH"/>
-        <provider android:authorities="com.android.camera.miviInfoProvider" android:exported="true" android:name="com.android.camera.external.mivi.MiviInfoContentProvider"/>
+        <provider android:authorities="com.android.camera.miviInfoProvider" android:exported="false" android:name="com.android.camera.external.mivi.MiviInfoContentProvider"/>
         <provider android:authorities="com.android.camera.fileProvider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
         </provider>
-        <provider android:authorities="@string/provider_authority" android:exported="true" android:grantUriPermissions="true" android:name="com.xiaomi.camera.parallelservice.provider.ParallelProcessProvider" android:syncable="false"/>
+        <provider android:authorities="@string/provider_authority" android:exported="false" android:grantUriPermissions="true" android:name="com.xiaomi.camera.parallelservice.provider.ParallelProcessProvider" android:syncable="false"/>
         <provider android:authorities="com.android.camera.provider.bugreport" android:exported="true" android:name="com.miui.bugreport.logprovider.DumpLogProvider" android:permission="com.miui.bugreport.permission.DUMP_CACHED_LOG" android:readPermission="com.miui.bugreport.permission.DUMP_CACHED_LOG">
             <intent-filter>
                 <action android:name="com.miui.bugreport.intent.ACTION_DUMP_CACHED_LOG"/>

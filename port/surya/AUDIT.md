@@ -39,12 +39,12 @@ The checker now scans every DEX smali file and finds no unresolved direct `Lmiui
 
 - The manifest has 60 permission declarations (54 unique): 37 Android permissions and 17 Xiaomi/MIUI/vendor permissions. Unknown MIUI permissions will not provide their Xiaomi behavior on LineageOS.
 - There are 15 `<uses-native-library>` declarations, all marked optional. That prevents install-time rejection for missing optional libraries; it does not guarantee the features that load them work.
-- The manifest contains 46 declared activities/aliases, services, receivers, and providers. A static inventory found several exported components with no manifest permission, including camera entry points, camera button/preload/storage receivers, camera settings search provider, MIVI/RCS services, and camera-related providers. Some are expected integration surfaces, but their caller validation and behavior on LineageOS have not been runtime-audited. Do not expose this as a general-purpose app or assume Xiaomi-only clients are absent.
+- The manifest contains 46 declared activities/aliases, services, receivers, and providers. I changed six Lineage-irrelevant endpoints to `exported=false`: the MIUI storage-priority receiver, MIUI settings-search provider, Xiaomi RCS and MIVI services, MIVI info provider, and parallel-process provider. Same-package callers retain access; external callers are blocked. The static inventory now has 17 exported components, 10 without manifest permissions. Those remaining entries include camera launch/capture activities, camera-button and preload receivers, and three widget receivers; their caller validation/runtime behavior has not been audited. `PreloadReceiver` remains exported for the boot event. Do not expose this privileged app as a general-purpose app.
 - The camera package is privileged in the proposed module layout. It has broad system-facing permissions and exported entry points, so install only the trusted build and review `dumpsys package com.android.camera` permissions after boot.
 
 ## Tested vs. not tested
 
-**Checked:** Python source checker; shell syntax of the installer; edited haptic method signatures retained; `git diff --check`; CI Apktool rebuild, zipalign, test signing, ZIP assembly, and artifact upload.
+**Checked:** Python source checker; shell syntax of the installer; edited haptic method signatures retained; static manifest checks for the six non-exported MIUI-only endpoints; `git diff --check`; CI Apktool rebuild, zipalign, test signing, ZIP assembly, and artifact upload.
 
 **Not checked:** flash/installation on KernelSU Next; metamodule availability; boot/package scan; permission grants; app launch; camera preview; photo/video output; each lens; flash/audio/storage; logcat; thermal behavior; SELinux denials; target-API resource resolution against the exact ROM; any device-side rollback.
 
