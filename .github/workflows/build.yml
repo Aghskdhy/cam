@@ -1,6 +1,11 @@
 name: Build MiuiCamera module
 
 on:
+  # The push trigger registers the workflow (workflow_dispatch alone is not
+  # dispatchable until the file has run once or lands on the default branch).
+  push:
+    branches:
+      - arena/b36615fc-cam
   workflow_dispatch:
 
 permissions:
