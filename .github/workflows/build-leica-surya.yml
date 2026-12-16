@@ -1,4 +1,4 @@
-name: Build Leica 5.0 Magisk module (surya / LineageOS 22.2)
+name: Build Leica 5.0 KernelSU Next module (surya / LineageOS 22.2)
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       module_app_path:
-        description: "Magisk overlay APK path for LineageOS, without leading slash"
+        description: "Target APK path without leading slash (from pm path); default is a new system priv-app path"
         required: true
         default: "system/priv-app/LeicaCamera/LeicaCamera.apk"
         type: string
@@ -51,7 +51,7 @@ jobs:
             *.apk) ;;
             *) echo "module_app_path must end in .apk" >&2; exit 1 ;;
           esac
-          echo "Using Magisk overlay: /$MODULE_APP_PATH"
+          echo "KernelSU Next module target: /$MODULE_APP_PATH"
 
       - name: Set up Java
         uses: actions/setup-java@v6
@@ -77,11 +77,12 @@ jobs:
             "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
           java -jar apktool.jar --version
 
-      - name: Install target Android framework for Apktool
+      - name: Install pinned framework-res for Apktool
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p build/frameworks
+          # This is the repository's pinned MIUI/API 31 framework, not LOS 22.2's API 35 framework.
           curl -fL --retry 3 -o build/framework-res.apk \
             "https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/5d03062e4601a05129df7b7937fa26c4eba791bc/system/system/framework/framework-res.apk"
           unzip -t build/framework-res.apk >/dev/null
@@ -101,17 +102,22 @@ jobs:
             --ks-pass pass:android --key-pass pass:android \
             --out build/LeicaCamera.apk build/LeicaCamera-aligned.apk
           apksigner verify --verbose build/LeicaCamera.apk
-          test "$(aapt dump badging build/LeicaCamera.apk | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n1)" = "com.android.camera"
+          test "$(aapt dump badging build/LeicaCamera.apk | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" | head -n1)" = "com.android.camera"
 
-      - name: Assemble Magisk module
+      - name: Assemble KernelSU Next module
         shell: bash
         run: |
           set -euo pipefail
-          stage="$RUNNER_TEMP/leica5-surya-magisk"
-          partition="${MODULE_APP_PATH%%/*}"
-          mkdir -p "$stage/META-INF/com/google/android" "$stage/$(dirname "$MODULE_APP_PATH")" "$stage/$partition/etc/permissions"
-          cp build/LeicaCamera.apk "$stage/$MODULE_APP_PATH"
-          cat > "$stage/$partition/etc/permissions/privapp-permissions-leica-camera.xml" <<'XML'
+          stage="$RUNNER_TEMP/leica5-surya-ksunext"
+          case "$MODULE_APP_PATH" in
+            system/*) overlay_path="$MODULE_APP_PATH"; permission_path="system/etc/permissions/privapp-permissions-leica-camera.xml" ;;
+            product/*) overlay_path="system/$MODULE_APP_PATH"; permission_path="system/product/etc/permissions/privapp-permissions-leica-camera.xml" ;;
+            system_ext/*) overlay_path="system/$MODULE_APP_PATH"; permission_path="system/system_ext/etc/permissions/privapp-permissions-leica-camera.xml" ;;
+          esac
+          mkdir -p "$stage/$(dirname "$overlay_path")" "$stage/$(dirname "$permission_path")"
+          cp build/LeicaCamera.apk "$stage/$overlay_path"
+          printf '%s\n' "/$MODULE_APP_PATH" > "$stage/target_apk_path"
+          cat > "$stage/$permission_path" <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
           <permissions>
             <privapp-permissions package="com.android.camera">
@@ -129,17 +135,17 @@ jobs:
           XML
           cp port/surya/module.prop "$stage/module.prop"
           cp port/surya/customize.sh "$stage/customize.sh"
-          cp port/surya/update-binary "$stage/META-INF/com/google/android/update-binary"
-          printf '#MAGISK\n' > "$stage/META-INF/com/google/android/updater-script"
-          chmod 0755 "$stage/customize.sh" "$stage/META-INF/com/google/android/update-binary"
-          (cd "$stage" && zip -qr9 "$GITHUB_WORKSPACE/leica5-surya-magisk.zip" .)
-          unzip -l leica5-surya-magisk.zip
-          sha256sum leica5-surya-magisk.zip
+          chmod 0644 "$stage/$overlay_path" "$stage/$permission_path" "$stage/module.prop" "$stage/target_apk_path"
+          chmod 0755 "$stage/customize.sh"
+          (cd "$stage" && zip -qr9 "$GITHUB_WORKSPACE/leica5-surya-kernelsu-next.zip" .)
+          unzip -t leica5-surya-kernelsu-next.zip
+          unzip -l leica5-surya-kernelsu-next.zip
+          sha256sum leica5-surya-kernelsu-next.zip
 
       - name: Upload test module
         uses: actions/upload-artifact@v4
         with:
-          name: leica5-surya-magisk
-          path: leica5-surya-magisk.zip
+          name: leica5-surya-kernelsu-next
+          path: leica5-surya-kernelsu-next.zip
           if-no-files-found: error
           retention-days: 14

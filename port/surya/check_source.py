@@ -40,6 +40,14 @@ def main() -> None:
     if leica_asset.read_bytes() != stock_asset.read_bytes():
         fail("surya Ambilight parameters differ from the checked-in stock reference")
 
+    module_prop = (ROOT / "port/surya/module.prop").read_text(encoding="utf-8")
+    module_id = re.search(r"^id=(.+)$", module_prop, re.MULTILINE)
+    module_code = re.search(r"^versionCode=(.+)$", module_prop, re.MULTILINE)
+    if not module_id or not re.fullmatch(r"[A-Za-z][A-Za-z0-9._-]+", module_id.group(1)):
+        fail("KernelSU module id is missing or invalid")
+    if not module_code or not module_code.group(1).isdigit():
+        fail("KernelSU module versionCode must be an integer")
+
     # These wrappers must not resolve MIUI framework classes on a LineageOS runtime.
     compat_files = [
         LEICA / "smali_classes3/d/n/i/d/d.smali",
@@ -70,6 +78,7 @@ def main() -> None:
 
     print(f"OK: package=com.android.camera, Leica={version.group(1)}, targetSdk={target.group(1)}")
     print("OK: surya Ambilight asset matches the checked-in stock reference")
+    print(f"OK: KernelSU module id={module_id.group(1)} versionCode={module_code.group(1)}")
     print("OK: targeted MIUI framework links removed from optional compatibility shims")
     print(f"OK: {len(libs)} ARM64 native libraries; Leica shader manager retained, no render_engine mix-in")
 

@@ -1,33 +1,26 @@
-# Leica Camera 5.0 — POCO surya / LineageOS 22.2
+# Leica Camera 5.0 — POCO X3 NFC (surya) / LineageOS 22.2 / KernelSU Next
 
-This is a **work-in-progress compatibility port and Magisk test module**, not a verified working camera build. Target: POCO X3 NFC (`surya`) running LineageOS 22.2 / Android 15 (API 35). Source: the checked-in Leica `5.0.001170.0` APK decompile.
+This is an **experimental source adaptation and KernelSU Next module build**, not a device-validated camera port. Target requested: `surya`, LineageOS 22.2 / Android 15 (API 35), Leica Camera 5.0.001170.0.
 
-## Source changes in this branch
+## KernelSU Next install requirements
 
-The app bundles Xiaomi-specific compatibility wrappers. A small set of optional integrations now has Lineage-safe behavior:
+- Install through the **KernelSU Next Manager**, not custom recovery.
+- The ZIP contains a `system/` overlay. KernelSU Next needs an active compatible **metamodule** to mount system files. This package does not install or replace that infrastructure.
+- Before building/installing, run `adb shell pm path com.android.camera`. The default overlay path is `/system/priv-app/LeicaCamera/LeicaCamera.apk`. If an existing package resolves to a different system path, rebuild with that path (without the leading slash and `package:` prefix). The installer aborts on a path mismatch to avoid accidentally adding a duplicate package. Resolve any `/data/app/...` package conflict first.
+- Installer checks device codename `surya`, Android API 35, and KernelSU environment. Keep recovery/fastboot access and a backup available.
 
-- `HapticCompat` and `HapticFeedbackCompat`: standard Android view haptics can still run through `View.performHapticFeedback`; MIUI-specific effects/providers are reported unsupported or no-op. This avoids resolving Xiaomi haptic framework classes; MIUI-style tactile patterns are lost.
-- `ViewParentCompat`: uses the app-bundled AndroidX nested-scrolling interfaces instead of MIUI's duplicate interface classes.
-- `DisplayFeatureManagerCompat`: no-ops Xiaomi display-effect requests, which LineageOS does not expose through this MIUI API.
-- `SecurityManagerCompat`: reports no Xiaomi app-lock restriction (the MIUI SecurityManager service is absent).
-- `PackageInstallCompat`: reports unsupported and calls back with failure instead of calling Xiaomi's preloaded-app installer.
+The workflow uploads `leica5-surya-kernelsu-next.zip` as artifact `leica5-surya-kernelsu-next` from the successful Actions run. It uses an ephemeral test certificate, not Xiaomi's signing key. A permission allowlist is included, but actual grants depend on the ROM and are not guaranteed.
 
-These edits remove known MIUI framework links at those specific call sites. They do **not** port Xiaomi's camera HAL, proprietary ISP tuning, signature-protected services, Leica features that depend on Xiaomi frameworks, or the rest of the app's hardware integration. Optional modules and modes may not work. They are static compatibility edits, not proof that the app launches or captures images on surya.
+## Source adaptations and limits
 
-The Leica source includes `assets/ambilight/surya/ambilight_parameter.xml`, byte-identical to the stock camera decompile in this repository. The Leica APK's own ARM64 libraries remain intact; this build does not mix in stock Xiaomi camera libraries.
+This branch adds targeted Lineage-safe fallbacks for MIUI haptics, nested scrolling, display effects, MIUI app-lock, Xiaomi preloaded-app installation, and cross-user checks. The detailed findings, risks, and test checklist are in [`AUDIT.md`](AUDIT.md).
 
-## Build
+The CI workflow rebuilds with Apktool using the repository's pinned **MIUI Android 12/API 31** `framework-res.apk`; it is not the target ROM's Android 15 framework. Build success is not proof of Lineage resource compatibility or camera operation. The app still contains Xiaomi-specific permissions, components, and native algorithms; camera HAL/ISP compatibility, permission grants, exported-component behavior, boot, preview, photo/video, and all lenses remain unvalidated on-device.
 
-The GitHub Actions workflow rebuilds the decompile with Apktool 2.10.0, zipaligns and signs using an ephemeral **test key**, then packages a Magisk module. The default overlay destination is:
+Run the static audit checks with:
 
-`/system/priv-app/LeicaCamera/LeicaCamera.apk`
+```sh
+python3 port/surya/check_source.py
+```
 
-The workflow input `module_app_path` can change the overlay APK location (under `system/`, `system_ext/`, or `product/`). It also places a matching privileged-permission allowlist under that partition's `etc/permissions/`. The module's installer checks for device codename `surya` and Android API 35; it aborts on other targets.
-
-The test certificate is not Xiaomi's signing certificate. The module will not be a signature-compatible update for an existing `com.android.camera` signed with Xiaomi's key. Do not install it over an existing package without resolving that package/signature conflict first. The privileged permission allowlist also cannot grant permissions that the ROM does not permit to this app. Back up data and keep a recovery/fastboot route available.
-
-## Validation and limitations
-
-`python3 port/surya/check_source.py` verifies source identity, the surya asset, native-library assumptions, and that the targeted compatibility wrappers no longer contain direct MIUI framework type references. It does not exercise code paths, camera hardware, permissions, or the Magisk mount at runtime.
-
-No on-device test is available in this workspace. Before treating this as usable, test on the exact LineageOS 22.2 surya build: module installation and boot, package scan / permissions, camera launch and preview, all rear/front lenses, photo/video capture, flash, microphone, storage, and any desired Leica modes. Capture logcat on failure. A successful APK rebuild or ZIP assembly is only a build check, not device validation.
+A successful source check and CI build mean only that the patched source passed those checks and the package was assembled. They do not mean the camera works on the phone.
